@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:*; frame-src http://localhost:*">
+<title>FairShot: scholarships you actually qualify for</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="alternate" type="application/json" href="./agent-manifest.json" title="Agent manifest">
+</head>
+<body>
+<a class="skip" href="#assistant">Skip to the assistant</a>
+<header class="top">
+  <a class="brand" href="./">FairShot</a>
+  <span class="tag">Scholarship desk · open agentic website</span>
+</header>
+<main>
+  <section class="hero">
+    <h1>Find scholarships you actually qualify for.</h1>
+    <p>Your details stay on this page. The site's own code checks every rule, the assistant explains it, and partner sites only see what you allow.</p>
+    <p class="sample-banner" id="sample-banner"></p>
+  </section>
+  <div class="grid">
+    <section class="card profile-card" aria-labelledby="profile-h">
+      <h2 id="profile-h">Your private profile</h2>
+      <p class="hint">Kept in this tab only. Never typed into chat, and the raw values never go into the AI's prompt. The AI sees only results, such as "class-year rule met", which can still hint at what you entered.</p>
+      <form id="profile" class="profile">
+        <label><span>Home state</span><input name="state" maxlength="2" placeholder="NY" autocomplete="off"></label>
+        <label><span>Graduation year</span><select name="grad_year"><option value="">Not set</option><option>2027</option><option>2028</option><option>2029</option></select></label>
+        <label><span>GPA (unweighted)</span><input name="gpa" type="number" step="0.01" min="0" max="4" placeholder="3.50"></label>
+        <label><span>Intended major</span><select name="major"><option value="">Not set</option><option>engineering</option><option>computer science</option><option>biology</option><option>chemistry</option><option>math</option><option>physics</option><option>education</option><option>nursing</option><option>business</option><option>finance</option><option>art</option><option>undecided</option></select></label>
+        <label><span>Citizenship</span><select name="citizenship"><option value="">Not set</option><option>US citizen</option><option>permanent resident</option><option>other</option></select></label>
+        <label><span>Free or reduced lunch</span><select name="lunch"><option value="">Not set</option><option value="free_reduced">Yes</option><option value="no">No</option></select></label>
+        <label><span>First in your family to go to college?</span><select name="first_gen"><option value="">Not set</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+        <div class="row start"><button type="button" class="secondary" id="sample-student">Try a sample student</button><button type="button" class="secondary" id="clear-profile">Clear profile</button></div>
+      </form>
+    </section>
+    <section class="card assistant" id="assistant" aria-label="Assistant" tabindex="-1"></section>
+    <div class="side">
+    <section class="card matches-card" aria-labelledby="matches-h">
+      <h2 id="matches-h">Matches</h2>
+      <p class="hint" id="matches-hint" aria-live="polite">Ask the assistant which scholarships you can get. Your matches show up here.</p>
+      <ol id="matches" class="matches"></ol>
+    </section>
+    <section class="card" aria-labelledby="plan-h">
+      <h2 id="plan-h">My deadline plan</h2>
+      <ol id="plan" class="plan"></ol>
+      <p class="hint">Saved in this browser so it is here next time. On a shared computer, press Clear plan when you are done.</p>
+      <button type="button" class="secondary small" id="clear-plan">Clear plan</button>
+    </section>
+    <section class="card selftest" aria-labelledby="selftest-h">
+      <h2 id="selftest-h">Safety self-test</h2>
+      <p class="hint">Runs the spec's failure cases through this page's real runtime with a scripted stand-in model. No AI, nothing sent, your plan untouched.</p>
+      <button type="button" class="secondary small" id="run-selftest">Run the 7 checks</button>
+      <ol id="selftest-results" class="selftest-results" aria-live="polite"></ol>
+    </section>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./fairshot.network.json">fairshot.network.json</a> · <a href="./links.json">links.json</a> · runtime: <a href="./runtime/engine.js">runtime/engine.js</a>
+</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

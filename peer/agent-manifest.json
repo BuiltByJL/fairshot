@@ -1,0 +1,62 @@
+{
+  "brand": "Counselor Desk (demo partner site)",
+  "networks": [
+    {
+      "name": "counselor_desk",
+      "front_man": "counselor_assistant",
+      "hocon": "./counselor_desk.network.json",
+      "description": "A school counselor's desk. Asks FairShot about scholarships for a student, sharing only the fields the student allowed.",
+      "sample_queries": [
+        "Find scholarships for this student"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8090"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only FairShot, after the visitor agrees."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "counselor_desk",
+        "front_man": "counselor_assistant",
+        "aliases": [
+          "counselor_desk"
+        ],
+        "url": "counselor_desk"
+      }
+    ],
+    "imports": [
+      {
+        "name": "fairshot",
+        "url": "http://localhost:8090/fairshot"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_student_context"
+    ]
+  }
+}

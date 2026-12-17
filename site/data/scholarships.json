@@ -1,0 +1,762 @@
+{
+  "checked_on": "2026-12-17",
+  "method": "Each record was read on its official page (the sponsor or its official administrator) on the date in checked_on. Amounts and deadlines come from that page; null means the page did not state it. status 'closed' or 'not_yet_open' is set only when the page says so. The site's code checks grad year, citizenship, GPA, need, state and major; every other rule is listed in also_check. Sources and doubts: data/SOURCES-LOG.md.",
+  "scholarships": [
+    {
+      "id": "FS-01",
+      "name": "Coca-Cola Scholars Program Scholarship",
+      "sponsor": "Coca-Cola Scholars Foundation",
+      "url": "https://www.coca-colascholarsfoundation.org/apply/",
+      "checked_on": "2026-12-17",
+      "amount": "$20,000",
+      "deadline": "2026-09-30",
+      "deadline_note": "Page says the Phase 1 application runs August 3 to September 30 each year and that the 2027 application is now closed.",
+      "tags": [
+        "leadership",
+        "service",
+        "community",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "citizenship": [
+          "US citizen",
+          "permanent resident"
+        ],
+        "min_gpa": 3.0
+      },
+      "rules_text": "For high school seniors graduating in the 2026-27 school year in the 50 states, DC, Puerto Rico or select DoD schools, with at least a B (3.0) average. U.S. citizens, nationals and permanent residents can apply, and so can refugees, asylees and some other federal-aid-eligible groups. It rewards leadership and service, and it is not need-based.",
+      "also_check": "Children and grandchildren of Coca-Cola company or bottler employees cannot apply; your school must be in the 50 states, DC, Puerto Rico or a select DoD school."
+    },
+    {
+      "id": "FS-02",
+      "name": "Cooke College Scholarship Program",
+      "sponsor": "Jack Kent Cooke Foundation",
+      "url": "https://www.jkcf.org/our-scholarships/college-scholarship-program/how-to-apply/",
+      "checked_on": "2026-12-17",
+      "amount": "Up to $55,000 per year (last-dollar, varies by student)",
+      "deadline": "2026-11-11",
+      "deadline_note": "Page lists the submission deadline as November 11, 2026. The application is now closed.",
+      "tags": [
+        "need-based",
+        "leadership",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "min_gpa": 3.75,
+        "need_based": true
+      },
+      "rules_text": "For seniors who will graduate in spring 2027 and start a four-year college in fall 2027. You need an unweighted GPA of 3.75 or higher, an SAT, ACT, AP or IB score, and unmet financial need, with family income up to $95,000.",
+      "also_check": "You must submit an SAT, ACT, AP or IB score, have family income up to $95,000, and enroll at a four-year college in fall 2027; you apply through the Common App."
+    },
+    {
+      "id": "FS-03",
+      "name": "Dell Scholars Program",
+      "sponsor": "Michael & Susan Dell Foundation",
+      "url": "https://www.dellscholars.org/students/",
+      "checked_on": "2026-12-17",
+      "amount": "$20,000 flexible scholarship (plus laptop, book credits and support)",
+      "deadline": "2027-01-12",
+      "tags": [
+        "need-based",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "need_based": true,
+        "min_gpa": 2.4,
+        "states": [
+          "TX"
+        ]
+      },
+      "rules_text": "For the 2027 cycle, this is only for seniors at Texas high schools who did an approved college readiness program in grades 11 and 12. You must be Pell Grant eligible, have at least a 2.4 GPA, and plan to attend a four-year public university in Texas.",
+      "also_check": "Texas high schools only; you must be in an approved college readiness program in grades 11 and 12 and attend a four-year public university in Texas.",
+      "gate": "Only for seniors at Texas high schools in an approved college readiness program."
+    },
+    {
+      "id": "FS-04",
+      "name": "HSF Scholar Program",
+      "sponsor": "Hispanic Scholarship Fund",
+      "url": "https://www.hsf.net/scholarship",
+      "checked_on": "2026-12-17",
+      "amount": "$500 - $5,000 (depending on available funds)",
+      "deadline": null,
+      "deadline_note": "Page still shows the 2026 cycle (deadline February 15, 2026, now closed). No date is posted yet for the cycle that would fund fall 2027.",
+      "tags": [
+        "any-major",
+        "leadership"
+      ],
+      "criteria": {
+        "citizenship": [
+          "US citizen",
+          "permanent resident",
+          "other"
+        ],
+        "min_gpa": 3.0
+      },
+      "rules_text": "For students of Hispanic heritage who are U.S. citizens, permanent residents or DACA recipients. High school students need at least a 3.0 GPA, must file the FAFSA, and must plan to enroll full-time at a public or nonprofit four-year school.",
+      "also_check": "You must identify as being of Hispanic heritage (the page says students of all races can apply), file the FAFSA, and enroll full-time at a public or nonprofit four-year school.",
+      "status": "not_yet_open",
+      "gate": "You must identify as being of Hispanic heritage."
+    },
+    {
+      "id": "FS-05",
+      "name": "APIA Scholarship",
+      "sponsor": "APIA Scholars",
+      "url": "https://apiascholars.org/scholarships/",
+      "checked_on": "2026-12-17",
+      "amount": "$2,500 one-year awards to $20,000 multi-year awards",
+      "deadline": "2027-01-15",
+      "deadline_note": "The 2027-2028 application is open from November 15, 2026 until January 15, 2027 at 11:59pm ET.",
+      "tags": [
+        "need-based",
+        "first-generation",
+        "any-major"
+      ],
+      "criteria": {
+        "citizenship": [
+          "US citizen",
+          "permanent resident"
+        ],
+        "need_based": true
+      },
+      "rules_text": "For undergraduates, including incoming students, at U.S.-accredited colleges who can show high financial need. U.S. citizens, nationals and permanent residents can apply, as can citizens of the Marshall Islands, Micronesia and Palau. It gives priority to students living in poverty and first-generation college students, but those are not strict requirements.",
+      "also_check": "No heritage rule: the FAQ says awards are given regardless of ethnicity or national origin. Citizens of the Marshall Islands, Micronesia and Palau also qualify."
+    },
+    {
+      "id": "FS-06",
+      "name": "Elks Most Valuable Student Scholarship",
+      "sponsor": "Elks National Foundation",
+      "url": "https://www.elks.org/scholars/scholarships/mvs.cfm",
+      "checked_on": "2026-12-17",
+      "amount": "$4,000 to $30,000 (four-year totals)",
+      "deadline": null,
+      "deadline_note": "Page says the 2027 MVS application has closed but does not show the closing date.",
+      "tags": [
+        "leadership",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "citizenship": [
+          "US citizen"
+        ]
+      },
+      "rules_text": "For current high school seniors who are U.S. citizens. Permanent residents do not qualify, and you do not need to be related to an Elk. Applicants are judged on grades, leadership and financial need, and winners must attend a four-year U.S. college full-time.",
+      "also_check": "You must enroll full-time in a four-year degree at a U.S. college; male and female applicants compete separately.",
+      "status": "closed"
+    },
+    {
+      "id": "FS-07",
+      "name": "QuestBridge National College Match",
+      "sponsor": "QuestBridge",
+      "url": "https://www.questbridge.org/apply-to-college/programs/national-college-match",
+      "checked_on": "2026-12-17",
+      "amount": "Full four-year scholarship valued at over $360,000",
+      "deadline": "2026-10-01",
+      "deadline_note": "Page says the 2026 Match deadline was Thursday, October 1, at 11:59 p.m. Pacific Time.",
+      "tags": [
+        "need-based",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "need_based": true
+      },
+      "rules_text": "A college admission and scholarship match for high-achieving seniors from low-income families, usually under $65,000 a year for a family of four. Students apply to partner colleges through it, and matched students get a full four-year scholarship.",
+      "also_check": "You get the scholarship only by being admitted to one of 55 QuestBridge partner colleges that you rank; typical finalists have household income under $65,000 for a family of four."
+    },
+    {
+      "id": "FS-08",
+      "name": "The Gates Scholarship",
+      "sponsor": "The Gates Scholarship",
+      "url": "https://www.thegatesscholarship.org/scholarship",
+      "checked_on": "2026-12-17",
+      "amount": "Full cost of attendance not covered by other aid (last-dollar)",
+      "deadline": "2026-09-15",
+      "deadline_note": "Page lists the deadline as Sept 15, 2026. Semifinalists are being reviewed December 2026 to January 2027.",
+      "tags": [
+        "need-based",
+        "leadership",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "citizenship": [
+          "US citizen",
+          "permanent resident"
+        ],
+        "need_based": true,
+        "min_gpa": 3.3
+      },
+      "rules_text": "For Pell-eligible high school seniors who are U.S. citizens or permanent residents. The minimum is a 3.3 cumulative GPA, but that is weighted on a 4.0 scale. Winners must attend a four-year nonprofit college full-time.",
+      "also_check": "You must enroll full-time in a four-year degree at a U.S. nonprofit college; the 3.3 GPA minimum is weighted."
+    },
+    {
+      "id": "FS-09",
+      "name": "Jackie Robinson Foundation Scholarship",
+      "sponsor": "Jackie Robinson Foundation",
+      "url": "https://jackierobinson.org/apply/",
+      "checked_on": "2026-12-17",
+      "amount": null,
+      "amount_note": "Page does not state a dollar amount; the FAQ says the award is paid out over four years, with about 60 awards a year.",
+      "deadline": "2027-01-14",
+      "deadline_note": "The application, recommendation and CSS Profile are due by 5:00 p.m. EST on January 14, 2027.",
+      "tags": [
+        "need-based",
+        "leadership",
+        "service",
+        "community",
+        "essay"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "citizenship": [
+          "US citizen"
+        ],
+        "need_based": true
+      },
+      "rules_text": "For U.S. citizen seniors graduating in spring 2027 who have financial need, strong grades, leadership and community service. You must submit SAT or ACT scores and a CSS Profile, and you must plan to attend an approved four-year college.",
+      "also_check": "You need an SAT or ACT score and a CSS Profile, and must attend a JRF-approved four-year college. The pages read do not state any race or heritage rule."
+    },
+    {
+      "id": "FS-10",
+      "name": "TheDream.US National Scholarship",
+      "sponsor": "TheDream.US",
+      "url": "https://www.thedream.us/scholarships/national-scholarship/",
+      "checked_on": "2026-12-17",
+      "amount": "Up to $36,000 for a bachelor's degree (up to $18,000 for an associate), plus up to $6,000 in stipends",
+      "deadline": "2027-02-28",
+      "deadline_note": "The 2027-28 round is open November 1, 2026 through February 28, 2027.",
+      "tags": [
+        "need-based",
+        "community",
+        "service",
+        "any-major"
+      ],
+      "criteria": {
+        "citizenship": [
+          "other"
+        ],
+        "need_based": true,
+        "min_gpa": 2.5
+      },
+      "rules_text": "For Dreamers (undocumented, DACA, TPS or pending status) who entered the U.S. before age 16 and before November 1, 2021, and who cannot get federal student aid. You need at least a 2.5 high school GPA, significant unmet financial need, and a plan to enroll at a partner college in fall 2027 or spring 2028.",
+      "also_check": "You must have entered the U.S. before age 16 and before Nov 1, 2021, be ineligible for federal aid, and attend a TheDream.US partner college in your state or an online partner."
+    },
+    {
+      "id": "FS-11",
+      "name": "Amazon Future Engineer Scholarship",
+      "sponsor": "Amazon",
+      "url": "https://www.amazonfutureengineer.com/scholarships",
+      "checked_on": "2026-12-17",
+      "amount": "Up to $40,000 ($10,000 per year for 4 years)",
+      "deadline": "2027-01-05",
+      "deadline_note": "Application deadline January 5, 2027; teacher recommendation deadline January 8, 2027.",
+      "tags": [
+        "stem",
+        "engineering",
+        "computer",
+        "need-based"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "citizenship": [
+          "US citizen",
+          "permanent resident",
+          "other"
+        ],
+        "need_based": true,
+        "min_gpa": 2.3,
+        "majors": [
+          "engineering",
+          "computer science"
+        ]
+      },
+      "rules_text": "For U.S. high school seniors with financial need and at least a 2.3 GPA who plan a bachelor's in engineering, computer science or a related field. You must be authorized to work in the U.S. (an Employment Authorization Document counts) and have taken a CS, engineering or robotics course, or take Amazon's assessment.",
+      "also_check": "You must have taken a CS, engineering or robotics course (or take Amazon's assessment); finalists also take an assessment."
+    },
+    {
+      "id": "FS-12",
+      "name": "Daniels Scholarship Program",
+      "sponsor": "Daniels Fund",
+      "url": "https://danielsfund.org/our-work/scholarships/",
+      "checked_on": "2026-12-17",
+      "amount": "Up to full cost of attendance at partner schools; up to $25,000 per year (outside the 4 states) or $7,500 per year (inside) at other schools",
+      "deadline": "2026-10-15",
+      "deadline_note": "Page says applications were open September 1 to October 15, 2026 at 4:00 p.m. MT and are now closed.",
+      "tags": [
+        "need-based",
+        "leadership",
+        "service",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "states": [
+          "CO",
+          "NM",
+          "UT",
+          "WY"
+        ],
+        "citizenship": [
+          "US citizen",
+          "permanent resident"
+        ],
+        "min_gpa": 3.0,
+        "need_based": true
+      },
+      "rules_text": "For graduating seniors who live in Colorado, New Mexico, Utah or Wyoming, with at least a 3.0 unweighted GPA and family income (AGI) of $100,000 or less. They also need an ACT of 18+ in each section or SAT section scores of 490+.",
+      "also_check": "You need an ACT of 18+ in each section or SAT scores of 490+ in each section, and you must attend the June orientation."
+    },
+    {
+      "id": "FS-13",
+      "name": "Equitable Excellence Scholarship",
+      "sponsor": "Equitable Foundation (administered by Scholarship America)",
+      "url": "https://equitable.com/foundation/equitable-excellence-scholarship",
+      "checked_on": "2026-12-17",
+      "amount": "$5,000 per year renewable up to four years ($20,000 total)",
+      "deadline": "2026-12-22",
+      "deadline_note": "Page says the 2027 application is open through Tuesday, December 22, 2026.",
+      "tags": [
+        "need-based",
+        "community",
+        "first-generation",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "min_gpa": 2.5,
+        "need_based": true
+      },
+      "rules_text": "For current public high school seniors in the 50 states, DC or Puerto Rico who show financial need and have at least a 2.5 GPA, weighted or unweighted. It looks for students who encourage others in their community to go to college. Many past winners were first-generation, but that is not required.",
+      "also_check": "Public high school seniors only, living in the 50 states, DC or Puerto Rico.",
+      "gate": "Only for students at public high schools."
+    },
+    {
+      "id": "FS-14",
+      "name": "BURGER KING Scholars (General Track)",
+      "sponsor": "Burger King Foundation (administered by Scholarship America)",
+      "url": "https://scholarshipamerica.org/scholarship/burgerking/",
+      "checked_on": "2026-12-17",
+      "amount": "$1,000 - $60,000 (most awards $1,000-$5,000)",
+      "deadline": "2026-12-15",
+      "deadline_note": "The application period ran October 15 to December 15, 2026, and the page now says it is closed. Only the first 30,000 community applications are reviewed.",
+      "tags": [
+        "community",
+        "service",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "min_gpa": 2.0
+      },
+      "rules_text": "For graduating 2027 high school seniors in the U.S., Puerto Rico, Guam or Canada with at least a 2.0 GPA who plan to enroll full-time in 2027-28. Selection weighs grades, activities, work experience and financial need about equally.",
+      "also_check": "Only the first 30,000 community applications are reviewed; the top $60,000 award also needs a 3.5 unweighted GPA, U.S. or Canadian citizenship and substantial work experience."
+    },
+    {
+      "id": "FS-15",
+      "name": "Live Mas Scholarship",
+      "sponsor": "Taco Bell Foundation",
+      "url": "https://www.tacobellfoundation.org/live-mas-scholarship/",
+      "checked_on": "2026-12-17",
+      "amount": null,
+      "amount_note": "The page does not state an award range. It profiles past winners who received $25,000.",
+      "deadline": "2027-01-05",
+      "deadline_note": "Page says the deadline is January 5, 2027 at 5 PM PST.",
+      "tags": [
+        "community",
+        "any-major",
+        "essay"
+      ],
+      "criteria": {},
+      "rules_text": "A passion-based scholarship with no GPA or test score requirement. Applicants share what drives them, a community that shaped them, and the impact they want to make. The full eligibility list was not on the page read, so check age and residency rules before applying.",
+      "also_check": "The full eligibility rules (age, residency) were not on the page read; check the official terms before matching.",
+      "gate": "FairShot could not confirm the full eligibility rules on the official page."
+    },
+    {
+      "id": "FS-16",
+      "name": "Hagan Scholarship (Spring 2027 round)",
+      "sponsor": "Hagan Scholarship Foundation",
+      "url": "https://haganscholarships.org/application/",
+      "checked_on": "2026-12-17",
+      "amount": "$1,000 first-year plus up to $7,500 per semester for up to 8 semesters",
+      "deadline": "2027-03-15",
+      "deadline_note": "Spring 2027 application opens January 15, 2027 and is due March 15, 2027. The fall round closed December 1, 2026.",
+      "tags": [
+        "need-based",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "citizenship": [
+          "US citizen",
+          "permanent resident",
+          "other"
+        ],
+        "min_gpa": 3.5,
+        "need_based": true
+      },
+      "rules_text": "For 2027 high school graduates at U.S. high schools, of any citizenship, with a 3.50 cumulative GPA (the page does not say weighted or unweighted) and parent income of $125,000 or less. Winners must attend an approved four-year college and work 240 paid hours between January 1 and September 1, 2027.",
+      "also_check": "You must work 240 paid hours between Jan 1 and Sep 1, 2027, have parent income of $125,000 or less, and attend a college on Hagan's approved list (no community, junior or online colleges)."
+    },
+    {
+      "id": "FS-17",
+      "name": "SWE Emerging First Year Scholars",
+      "sponsor": "Society of Women Engineers",
+      "url": "https://swe.org/scholarships/",
+      "checked_on": "2026-12-17",
+      "amount": null,
+      "amount_note": "The overview page does not state individual award amounts.",
+      "deadline": "2027-03-31",
+      "deadline_note": "Opens February 8, 2027; deadline March 31, 2027.",
+      "tags": [
+        "stem",
+        "engineering",
+        "computer"
+      ],
+      "criteria": {
+        "majors": [
+          "engineering",
+          "computer science"
+        ]
+      },
+      "rules_text": "For students entering their first year of college, including current high school seniors, who plan to study engineering, engineering technology or computer science. One application considers you for every SWE society scholarship you qualify for.",
+      "also_check": "Your major must be engineering, engineering technology or computer science; the page read does not state a gender rule."
+    },
+    {
+      "id": "FS-18",
+      "name": "GE-Reagan Foundation Scholarship",
+      "sponsor": "Ronald Reagan Presidential Foundation and Institute",
+      "url": "https://www.reaganfoundation.org/education/ge-reagan-foundation-scholarship",
+      "checked_on": "2026-12-17",
+      "amount": "$10,000, renewable for up to three more years (up to $40,000 total)",
+      "deadline": "2027-01-07",
+      "deadline_note": "Application deadline is January 7, 2027 at 3:00 p.m. EST.",
+      "tags": [
+        "leadership",
+        "community",
+        "service",
+        "essay",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "citizenship": [
+          "US citizen"
+        ],
+        "min_gpa": 3.0
+      },
+      "rules_text": "For U.S. citizen high school seniors graduating in winter 2026 or spring 2027 with at least a 3.0 GPA who show leadership, drive, integrity and citizenship. Financial information is part of the review, but you do not need to show need.",
+      "also_check": "You must plan full-time study at an accredited four-year U.S. college for all of 2027-28."
+    },
+    {
+      "id": "FS-19",
+      "name": "ACS Catalyst Scholarship",
+      "sponsor": "American Chemical Society",
+      "url": "https://www.acs.org/education/acs-undergraduate-scholarship.html",
+      "checked_on": "2026-12-17",
+      "amount": "$10,000, renewable",
+      "deadline": "2027-02-02",
+      "deadline_note": "Page says Catalyst closes Feb 2, 2027.",
+      "tags": [
+        "stem",
+        "need-based",
+        "essay"
+      ],
+      "criteria": {
+        "citizenship": [
+          "US citizen",
+          "permanent resident"
+        ],
+        "min_gpa": 3.0,
+        "need_based": true,
+        "majors": [
+          "chemistry"
+        ]
+      },
+      "rules_text": "A need-based award for students from senior year of high school through the 4th year of college who plan a chemistry-related major. You need a 3.0 GPA, U.S. citizenship or permanent residency, and a FAFSA Submission Summary.",
+      "also_check": "Eligible majors include chemistry, biochemistry, chemical engineering and chemistry education; pre-med, pharmacy and nursing are excluded. The page also lists full-time enrollment for 2026-27, which looks out of date for seniors, so confirm it."
+    },
+    {
+      "id": "FS-20",
+      "name": "McDonald's HACER National Scholarship",
+      "sponsor": "McDonald's",
+      "url": "https://www.mcdonalds.com/us/en-us/community/hacer/eligibility-and-requirements.html",
+      "checked_on": "2026-12-17",
+      "amount": null,
+      "amount_note": "Neither official page read (the program page and its eligibility page) states an award amount.",
+      "deadline": "2027-02-15",
+      "deadline_note": "Program page says the application period is open until February 15, 2027.",
+      "tags": [
+        "community",
+        "service",
+        "essay",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "citizenship": [
+          "US citizen",
+          "permanent resident",
+          "other"
+        ],
+        "min_gpa": 2.8
+      },
+      "rules_text": "For high school seniors under 21 with at least a 2.8 GPA who are U.S. citizens, legal residents or DREAMers/DACA recipients. Winners are picked on grades, financial need, community involvement, a personal statement and an interview.",
+      "also_check": "You must be under 21. The pages read do not state a Hispanic heritage requirement, so confirm on the application site before matching."
+    },
+    {
+      "id": "FS-21",
+      "name": "Union Plus Scholarship",
+      "sponsor": "Union Plus Education Foundation",
+      "url": "https://www.unionplus.org/benefits/education/union-plus-scholarships",
+      "checked_on": "2026-12-17",
+      "amount": "$1,000 to $4,000 (one-time)",
+      "deadline": "2027-01-31",
+      "deadline_note": "Page says the 2027 application deadline is January 31, 2027 (11:59 p.m. Eastern).",
+      "tags": [
+        "essay",
+        "any-major"
+      ],
+      "criteria": {},
+      "rules_text": "For members of participating unions and their spouses and dependent children, whether starting or continuing college. Judges look at grades, social awareness, financial need and appreciation of labor; a 3.0 GPA is recommended but not required.",
+      "also_check": "The applicant, a spouse or a parent must have at least one year of continuous membership in a participating union by May 31, 2027.",
+      "gate": "Only for families where you, a spouse or a parent belongs to a participating union."
+    },
+    {
+      "id": "FS-22",
+      "name": "American Indian College Fund Scholarships (high school seniors)",
+      "sponsor": "American Indian College Fund",
+      "url": "https://collegefund.org/students/scholarships/",
+      "checked_on": "2026-12-17",
+      "amount": "Varies; average $2,000 to $3,000",
+      "deadline": "2027-05-31",
+      "deadline_note": "Page gives yearly dates without a year: the application opens February 1 and the priority review deadline is May 31. Later applications are still accepted.",
+      "tags": [
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "min_gpa": 2.0
+      },
+      "rules_text": "For graduating American Indian and Alaska Native high school seniors with at least a 2.0 GPA who will attend a tribal college or an accredited nonprofit U.S. college full-time. One application covers the whole scholarship portfolio.",
+      "also_check": "You must be an enrolled member, or a descendant of an enrolled member, of a federally or state-recognized tribe (tribal ID required).",
+      "gate": "You must be an enrolled member, or a descendant of one, of a federally or state-recognized tribe."
+    },
+    {
+      "id": "FS-23",
+      "name": "National Washington Crossing Foundation Scholarship",
+      "sponsor": "Washington Crossing Foundation",
+      "url": "https://www.gwcf.org/scholarship",
+      "checked_on": "2026-12-17",
+      "amount": "$1,000 to $10,000",
+      "deadline": "2027-01-15",
+      "deadline_note": "Applications must be postmarked by January 15, 2027 (mail only).",
+      "tags": [
+        "service",
+        "leadership",
+        "essay"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "citizenship": [
+          "US citizen"
+        ]
+      },
+      "rules_text": "For U.S. citizen high school seniors graduating in 2027 who plan careers in local, state or federal government service. You apply by mail with a one-page essay, a counselor or principal recommendation and transcripts.",
+      "also_check": "You must plan a government-service career and include SAT, ACT or other national test scores; winners must attend the April 24, 2027 ceremony in Pennsylvania. Some regional awards need residency in specific states.",
+      "gate": "You must plan a career in government service."
+    },
+    {
+      "id": "FS-24",
+      "name": "Elks National Foundation Legacy Awards",
+      "sponsor": "Elks National Foundation",
+      "url": "https://www.elks.org/scholars/scholarships/Legacy.cfm",
+      "checked_on": "2026-12-17",
+      "amount": null,
+      "amount_note": "Page lists 251 awards for 2027 but does not state the dollar amount.",
+      "deadline": "2027-02-01",
+      "deadline_note": "Deadline is February 1, 2027 at 11:59 a.m. Pacific Time (noon).",
+      "tags": [
+        "service",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ]
+      },
+      "rules_text": "For high school seniors who are children or grandchildren of a living Elks member. No SAT or ACT is needed for the 2027 contest, and awards must be used at accredited U.S. schools.",
+      "also_check": "The Elk (parent, grandparent, step-parent or guardian) must have joined by April 1, 2024 and stay dues-paying through March 31, 2027; winners must serve with a Lodge three times during college.",
+      "gate": "Only for children and grandchildren of Elks members."
+    },
+    {
+      "id": "FS-25",
+      "name": "National Federation of the Blind Scholarship Program",
+      "sponsor": "National Federation of the Blind",
+      "url": "https://scholarships.nfb.org/",
+      "checked_on": "2026-12-17",
+      "amount": "$10,000 per winner (thirty $10,000 awards)",
+      "deadline": "2027-03-31",
+      "deadline_note": "The NFB program page says 'Apply for the 2027 NFB Scholarship. The application deadline is March 31.' The application site says applications open December 1.",
+      "tags": [
+        "any-major",
+        "leadership",
+        "service"
+      ],
+      "criteria": {},
+      "rules_text": "For legally blind students living in the U.S., DC or Puerto Rico who will be at least 18 by July 2, 2027 and plan full-time study in a U.S. degree program in fall 2027. Awards are merit-based (grades, community service, leadership).",
+      "also_check": "You must be legally blind in both eyes (a confirmation form is required), turn 18 by July 2, 2027, contact your NFB state affiliate president for an interview by March 31, and attend the full NFB National Convention in person if chosen as a finalist.",
+      "gate": "You must be legally blind in both eyes."
+    },
+    {
+      "id": "FS-26",
+      "name": "Marine Corps Scholarship Foundation Undergraduate Scholarship",
+      "sponsor": "Marine Corps Scholarship Foundation",
+      "url": "https://www.mcsf.org/apply/eligibility/",
+      "checked_on": "2026-12-17",
+      "amount": "Average award $5,000 per student per year",
+      "deadline": "2027-03-01",
+      "deadline_note": "The apply page says the undergraduate application is open annually from January 1 until March 1; it is not open yet.",
+      "tags": [
+        "need-based",
+        "any-major"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "min_gpa": 2.0,
+        "need_based": true
+      },
+      "rules_text": "For children and stepchildren of active-duty, reserve or honorably discharged veteran U.S. Marines, or of certain Navy Corpsmen, Chaplains or Religious Program Specialists who served with Marine units. You need at least a 2.0 GPA and family income of $134,000 or less (2025 tax year).",
+      "also_check": "Your parent or stepparent must be (or have been) a Marine or a Navy Corpsman, Chaplain or Religious Program Specialist attached to a Marine unit, with an honorable discharge if a veteran. You must have a high school diploma by August 1, 2027 and not attend a federal service academy.",
+      "status": "not_yet_open",
+      "gate": "Your parent or stepparent must be a current or honorably discharged U.S. Marine, or a Navy Corpsman, Chaplain or Religious Program Specialist who served with a Marine unit."
+    },
+    {
+      "id": "FS-27",
+      "name": "AWS Foundation National Scholarships (welding)",
+      "sponsor": "American Welding Society Foundation",
+      "url": "https://www.aws.org/career-resources/students/scholarships/national-scholarships/",
+      "checked_on": "2026-12-17",
+      "amount": "$2,500 - $10,000+ (minimum $2,500 per year)",
+      "deadline": "2027-03-01",
+      "deadline_note": "Page says applications for the 2027-2028 National Scholarships are open and the deadline is March 1st.",
+      "tags": [
+        "stem",
+        "engineering"
+      ],
+      "criteria": {},
+      "rules_text": "More than 165 donor-funded awards for students pursuing a bachelor's or associate degree in welding or a related field. Your most recent transcript may be from high school, and you need two recommendation letters.",
+      "also_check": "Your program must be in welding or a related discipline. Some individual awards require financial need (FAFSA Submission Summary) or AWS membership, and the page does not list GPA or citizenship rules.",
+      "gate": "You must be pursuing a bachelor's or associate degree in welding or a related discipline."
+    },
+    {
+      "id": "FS-28",
+      "name": "Shawn Carter Foundation National Scholarship",
+      "sponsor": "Shawn Carter Foundation",
+      "url": "https://shawncartersf.com/scholarship/",
+      "checked_on": "2026-12-17",
+      "amount": "Up to $15,000 per student from admission to graduation",
+      "amount_note": "The amount comes from the foundation's homepage (https://shawncartersf.com/), read the same day.",
+      "deadline": "2027-04-30",
+      "deadline_note": "Page says the application is closed and reopens April 1; the FAQ says it is due April 30 (11:59 PM EST). No year is printed, so the date is based on that yearly pattern.",
+      "tags": [
+        "need-based",
+        "community",
+        "service",
+        "any-major",
+        "essay"
+      ],
+      "criteria": {
+        "citizenship": [
+          "US citizen",
+          "permanent resident"
+        ],
+        "min_gpa": 2.0,
+        "need_based": true
+      },
+      "rules_text": "For students 25 or younger, including high school seniors, pursuing a first undergraduate degree at a 2-year, 4-year, vocational or trade school who are U.S. citizens or permanent residents with at least a 2.0 GPA. The page lists household income of no more than $75,000, and winners must do community service and mentoring.",
+      "also_check": "You must be 25 or younger and must show proof that you will enroll at an accredited institution. The application only opens April 1, so it is not available during January.",
+      "status": "not_yet_open"
+    },
+    {
+      "id": "FS-29",
+      "name": "Ruth Cheatham Foundation Scholarship",
+      "sponsor": "The Ruth Cheatham Foundation",
+      "url": "https://www.ruthcheathamfoundation.org/scholarship",
+      "checked_on": "2026-12-17",
+      "amount": "$2,000, $3,500 or $5,000",
+      "deadline": "2027-03-31",
+      "deadline_note": "Page says the 2027-2028 application is open now through March 31, 2027.",
+      "tags": [
+        "need-based",
+        "any-major"
+      ],
+      "criteria": {
+        "need_based": true
+      },
+      "rules_text": "For U.S. residents ages 17 to 26 who have had cancer or are in treatment now, attending or planning to attend an accredited U.S. college, university or trade school full-time. Awards are based on financial need and the impact of the disease.",
+      "also_check": "You must be a cancer patient or survivor (a diagnosis letter is required), be 17 to 26, enroll full-time (24 credits a year), and send a family tax return.",
+      "gate": "You must have been diagnosed with cancer (current patient or survivor)."
+    },
+    {
+      "id": "FS-30",
+      "name": "ANS Incoming Freshman Scholarship",
+      "sponsor": "American Nuclear Society",
+      "url": "https://www.ans.org/scholarships/freshman/",
+      "checked_on": "2026-12-17",
+      "amount": "$1,000 each (up to ten awarded annually)",
+      "deadline": "2027-04-01",
+      "deadline_note": "The page lists the deadline as \"April 1\" with no year, and says it was last modified October 12, 2022, so confirm the 2027 date on the official page.",
+      "tags": [
+        "stem",
+        "engineering",
+        "essay"
+      ],
+      "criteria": {
+        "grad_years": [
+          2027
+        ],
+        "min_gpa": 3.5
+      },
+      "rules_text": "For current high school seniors who plan a STEM degree at a four-year school and are interested in nuclear science and technology. The page asks for more than a 3.5 GPA (or equivalent), a 500-word essay and two STEM recommendation letters.",
+      "also_check": "You must pursue a STEM degree with an interest in nuclear science; winners must join ANS as student members before funds are sent. ACT/SAT and AP courses are highly recommended but not required."
+    }
+  ]
+}

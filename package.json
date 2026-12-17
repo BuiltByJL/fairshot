@@ -1,0 +1,11 @@
+{
+  "name": "fairshot-agentic-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "check:official": "node reference/agentic-web/conformance/check_site.mjs http://localhost:8090/ --local-site && node reference/agentic-web/conformance/check_site.mjs http://localhost:8091/ --local-site"
+  }
+}

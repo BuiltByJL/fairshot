@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:*; frame-src http://localhost:*">
+<title>Counselor Desk (demo partner site)</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body class="counselor">
+<header class="top">
+  <a class="brand" href="./">Counselor Desk</a>
+  <span class="tag">Demo partner site · calls FairShot</span>
+</header>
+<main>
+  <h1 class="visually-hidden">Counselor Desk: find scholarships for a student through the FairShot partner site</h1>
+  <div class="grid two">
+    <section class="card">
+      <h2>Student #4 (demo)</h2>
+      <dl class="facts">
+        <dt>State</dt><dd>NY</dd><dt>Class of</dt><dd>2027</dd><dt>GPA</dt><dd>3.6</dd><dt>Major</dt><dd>engineering</dd><dt>Citizenship</dt><dd>US citizen</dd>
+        <dt>Lunch status</dt><dd>free/reduced</dd><dt>First-gen</dt><dd>yes</dd>
+      </dl>
+      <p class="hint"><strong>Shared with FairShot:</strong> state, class, GPA, major, citizenship.<br><strong>Never shared:</strong> lunch status, first-gen, income. (Set by this site's <code>allow</code> rule.)</p>
+    </section>
+    <section class="card assistant" id="assistant" aria-label="Counselor assistant"></section>
+  </div>
+</main>
+<footer class="foot"><a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./counselor_desk.network.json">counselor_desk.network.json</a> · <a href="./links.json">links.json</a></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

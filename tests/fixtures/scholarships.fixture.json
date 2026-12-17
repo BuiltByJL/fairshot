@@ -1,0 +1,13 @@
+{
+  "notice": "TEST FIXTURE ONLY. Made-up scholarships used by the automated tests. The site loads site/data/scholarships.json (real, checked records).",
+  "scholarships": [
+    { "id": "S-101", "sample": true, "name": "Sample Lighthouse First-Gen Award", "amount": "$2,500", "deadline": "2027-02-01", "tags": ["first-generation", "leadership"], "criteria": { "first_gen": true, "need_based": true, "grad_years": [2027], "citizenship": ["US citizen", "permanent resident"] } },
+    { "id": "S-102", "sample": true, "name": "Sample Bridge STEM Scholarship", "amount": "$5,000", "deadline": "2027-01-20", "tags": ["stem", "engineering", "computer"], "criteria": { "min_gpa": 3.3, "majors": ["engineering", "computer science", "math", "physics", "biology"], "grad_years": [2027] } },
+    { "id": "S-103", "sample": true, "name": "Sample Empire State Community Grant", "amount": "$1,000", "deadline": "2027-03-15", "tags": ["community"], "criteria": { "states": ["NY"], "need_based": true } },
+    { "id": "S-104", "sample": true, "name": "Sample Future Nurses Fund", "amount": "$3,000", "deadline": "2027-02-28", "tags": ["nursing"], "criteria": { "majors": ["nursing"], "min_gpa": 3.0 } },
+    { "id": "S-105", "sample": true, "name": "Sample Main Street Business Award", "amount": "$1,500", "deadline": "2027-04-01", "tags": ["business", "leadership"], "criteria": { "majors": ["business", "finance", "economics"], "grad_years": [2027, 2028] } },
+    { "id": "S-106", "sample": true, "name": "Sample Open Door Award (any major)", "amount": "$750", "deadline": "2027-01-31", "tags": ["community"], "criteria": { "need_based": true, "citizenship": ["US citizen", "permanent resident", "other"] } },
+    { "id": "S-107", "sample": true, "name": "Sample Pacific Coast Scholars", "amount": "$4,000", "deadline": "2027-02-15", "tags": ["leadership"], "criteria": { "states": ["CA", "OR", "WA"], "min_gpa": 3.5 } },
+    { "id": "S-108", "sample": true, "name": "Sample Creative Voices Prize", "amount": "$1,200", "deadline": "2027-03-01", "tags": ["art"], "criteria": { "majors": ["art", "design", "music", "film"] } }
+  ]
+}

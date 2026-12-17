@@ -1,0 +1,123 @@
+{
+  "brand": "FairShot Scholarship Desk",
+  "networks": [
+    {
+      "name": "fairshot",
+      "front_man": "fairshot_desk",
+      "hocon": "./fairshot.network.json",
+      "description": "FairShot finds scholarships a student actually qualifies for, from a private profile that stays on the page, and turns them into a deadline plan.",
+      "tags": [
+        "agentified-website",
+        "scholarships",
+        "privacy"
+      ],
+      "sample_queries": [
+        "Which scholarships can I get?",
+        "Any STEM scholarships for me?",
+        "What's in my plan?",
+        "Make a calendar file of my plan"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1",
+    "demo_mode": "built-in rule-based demo model when no key is set"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "FairShot contacts no partner sites. Partners may call FairShot; they get only the profile fields their own network allows."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fairshot",
+        "front_man": "fairshot_desk",
+        "aliases": [
+          "fairshot",
+          "fairshot_desk"
+        ],
+        "url": "fairshot"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge.html",
+    "agentTools": [
+      "check_eligibility",
+      "search_scholarships",
+      "get_profile_status",
+      "add_to_plan",
+      "remove_from_plan",
+      "get_plan",
+      "export_calendar"
+    ],
+    "shared_reads": [
+      "check_eligibility",
+      "search_scholarships"
+    ],
+    "bridge_origins": [
+      "http://localhost:8091"
+    ],
+    "schemas": {
+      "check_eligibility": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "additionalProperties": false
+      },
+      "search_scholarships": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "effects": {
+      "read": [
+        "check_eligibility",
+        "search_scholarships",
+        "get_profile_status",
+        "get_plan"
+      ],
+      "write": [
+        "add_to_plan",
+        "remove_from_plan"
+      ],
+      "irreversible": [
+        "export_calendar"
+      ]
+    },
+    "confirmation": "The runtime asks the visitor before every write and every irreversible action; reads run without asking. Adding or removing a plan item can be undone on the page; downloading the calendar file cannot, so it is marked irreversible."
+  },
+  "theme": {
+    "primary": "#1f6f5c"
+  }
+}

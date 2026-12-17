@@ -1,0 +1,4 @@
+node_modules/
+reference/agentic-web/
+dist/
+.DS_Store
