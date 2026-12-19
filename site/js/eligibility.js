@@ -29,15 +29,25 @@ export function checkOne(s, p = {}) {
     else need("lunch", (v) => v === "free_reduced", "financial-need rule met", "need-based");
   }
   if (c.grad_years) need("grad_year", (v) => c.grad_years.includes(Number(v)), "class-year rule met", `class of ${c.grad_years.join("/")} only`);
-  if (c.citizenship) need("citizenship", (v) => c.citizenship.includes(v), "citizenship rule met", `needs ${c.citizenship.join(" or ")}`);
-  if (c.min_gpa) need("gpa", (v) => Number(v) >= c.min_gpa, `GPA minimum (${c.min_gpa}) met`, `GPA ${c.min_gpa}+ required`);
+  const otherGate = p.citizenship === "other" && s.other_gate;
+  if (c.citizenship && !otherGate) need("citizenship", (v) => c.citizenship.includes(v), "citizenship rule met", `needs ${c.citizenship.join(" or ")}`);
+  if (c.min_gpa && p.gpa != null && (!Number.isFinite(Number(p.gpa)) || Number(p.gpa) < 0 || Number(p.gpa) > 4)) missing.push("valid GPA from 0 to 4");
+  else if (c.min_gpa && s.gpa_exclusive) need("gpa", v => Number(v) > c.min_gpa, `GPA above ${c.min_gpa}`, `GPA above ${c.min_gpa} required`);
+  else if (c.min_gpa) need("gpa", (v) => Number(v) >= c.min_gpa, `GPA minimum (${c.min_gpa}) met`, `GPA ${c.min_gpa}+ required`);
   if (c.majors) need("major", (v) => c.majors.includes(String(v).toLowerCase()), "major rule met", `for ${c.majors.join(", ")} majors`);
   if (c.states) need("state", (v) => c.states.includes(String(v).toUpperCase()), "state rule met", `only ${c.states.join(", ")}`);
   const status = fail.length ? "no" : missing.length ? "maybe" : "eligible";
-  return { status, why, fail, missing };
+  return { status, why, fail, missing, ...(otherGate ? { otherGate } : {}) };
 }
 
-export function checkAll(list, profile, keywords = "", today = new Date().toISOString().slice(0, 10)) {
+export function localToday(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export function checkAll(list, profile, keywords = "", today = new Date()) {
+  // Explicit YYYY-MM-DD inputs are day-only snapshots. Live checks use the instant.
+  const instant = today instanceof Date ? today.getTime() : null;
+  if (instant !== null) today = localToday(today);
   const words = String(keywords).toLowerCase().split(/\s+/).filter(Boolean);
   const pool = words.length ? list.filter((s) => words.some((w) => s.tags.includes(w) || s.name.toLowerCase().includes(w))) : list;
   const eligible = [];
@@ -48,15 +58,17 @@ export function checkAll(list, profile, keywords = "", today = new Date().toISOS
   const checkFirst = [];
   for (const s of pool) {
     // Past this year's deadline, or the official page says it is closed.
-    if ((s.deadline && s.deadline < today) || s.status === "closed") { closed++; continue; }
+    const expired = s.closes_at && instant !== null ? instant > Date.parse(s.closes_at) : s.deadline && s.deadline < today;
+    if (expired || s.status === "closed") { closed++; continue; }
     // The official page has not opened this year's round or posted a date yet.
-    if (s.status === "not_yet_open") { later.push({ id: s.id, name: s.name, url: s.url || null, note: s.deadline_note || "Not open yet." }); continue; }
+    if (s.opens_on ? today < s.opens_on : s.status === "not_yet_open") { later.push({ id: s.id, name: s.name, url: s.url || null, note: s.deadline_note || "Not open yet." }); continue; }
     const r = checkOne(s, profile);
-    const card = { id: s.id, name: s.name, amount: amountText(s), deadline: s.deadline || null, url: s.url || null, sample: !!s.sample };
+    const card = { id: s.id, name: s.name, amount: amountText(s), deadline: s.deadline || null, url: s.url || null, sample: !!s.sample, ...(s.closes_at ? { deadline_note: s.deadline_note } : {}) };
+    const gate = r.otherGate || s.gate;
     const noRules = !Object.keys(s.criteria || {}).length;
     // A hard rule FairShot cannot check (union family, tribal enrollment, heritage...)
     // or no checkable rules at all: never call it a match, ask the student to check first.
-    if (r.status === "eligible" && (s.gate || noRules)) checkFirst.push({ ...card, gate: s.gate || "FairShot has no rule it can check for this one. Read the official rules.", ...(r.why.length ? { why: cap(r.why.join(", ")) + "." } : {}) });
+    if (r.status === "eligible" && (gate || noRules)) checkFirst.push({ ...card, ...(s.also_check ? { also_check: s.also_check } : {}), gate: gate || "FairShot has no rule it can check for this one. Read the official rules.", ...(r.why.length ? { why: cap(r.why.join(", ")) + "." } : {}) });
     else if (r.status === "eligible") eligible.push({ ...card, why: cap(r.why.join(", ")) + ".", ...(s.also_check ? { also_check: s.also_check } : {}) });
     else if (r.status === "maybe") maybe.push({ ...card, missing: r.missing });
     else ruledOut++;

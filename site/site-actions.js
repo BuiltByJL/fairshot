@@ -2,12 +2,10 @@
 // The runtime validates arguments and asks the visitor before any write.
 import { checkAll, toICS, byDeadline, amountText } from "./js/eligibility.js";
 
-// The visitor's own calendar date (not UTC), so a deadline stays open all day.
-export function localToday(d = new Date()) {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
+// Preserve the public helper for calendar dates without a posted time.
+export { localToday } from "./js/eligibility.js";
 
-export function createSiteActions({ data, store, download = () => {}, today = localToday }) {
+export function createSiteActions({ data, store, download = () => {}, today = () => new Date() }) {
   const list = data.scholarships;
   const byId = new Map(list.map((s) => [s.id, s]));
   return {

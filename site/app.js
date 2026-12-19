@@ -1,6 +1,6 @@
 import { mountAssistant } from "./runtime/ui.js";
 import { createSiteActions } from "./site-actions.js";
-import { byDeadline } from "./js/eligibility.js";
+import { byDeadline, amountText } from "./js/eligibility.js";
 import { runSelfTests } from "./js/self-test.js";
 import { createRuntime } from "./runtime/engine.js";
 
@@ -18,9 +18,9 @@ const trustedLinks = new Set(data.scholarships.map((s) => s.url).filter(Boolean)
 // Private profile = private context (sly_data). Session storage only.
 const form = document.getElementById("profile");
 // Storage can be blocked or hold junk; the page must still work.
-const readStore = (area, k, fallback) => { try { const v = JSON.parse(area.getItem(k) || "null"); return v ?? fallback; } catch { return fallback; } };
-const writeStore = (area, k, v) => { try { area.setItem(k, JSON.stringify(v)); } catch { /* blocked: keep going in memory */ } };
-const saved = readStore(sessionStorage, "fairshot.profile", {});
+const readStore = (area, k, fallback) => { try { const v = JSON.parse(globalThis[area].getItem(k) || "null"); return v ?? fallback; } catch { return fallback; } };
+const writeStore = (area, k, v) => { try { globalThis[area].setItem(k, JSON.stringify(v)); } catch { /* blocked: keep going in memory */ } };
+const saved = readStore("sessionStorage", "fairshot.profile", {});
 function fill(values) {
   for (const [k, v] of Object.entries(values)) { const f = form.elements[k]; if (f) f.value = k === "first_gen" ? (v === true ? "yes" : v === false ? "no" : "") : v; }
 }
@@ -44,7 +44,7 @@ function showProgress() {
   progress.classList.toggle("empty", n === 0);
 }
 form.addEventListener("input", () => {
-  writeStore(sessionStorage, "fairshot.profile", profile());
+  writeStore("sessionStorage", "fairshot.profile", profile());
   showProgress();
   // Old cards were checked against the old profile: clear them so nothing stale shows.
   if (lastMatches) { lastMatches = null; document.getElementById("matches").replaceChildren(); document.getElementById("matches-hint").textContent = "Your profile changed. Ask again to see matches for the new profile."; }
@@ -61,13 +61,18 @@ function clearResults() {
 document.getElementById("clear-profile").addEventListener("click", () => { form.reset(); try { sessionStorage.removeItem("fairshot.profile"); } catch { /* blocked */ } showProgress(); clearResults(); });
 // A made-up student, so a judge can try the site in one click.
 const SAMPLE = { state: "NY", grad_year: 2027, gpa: 3.6, major: "computer science", citizenship: "US citizen", lunch: "free_reduced", first_gen: true };
-document.getElementById("sample-student").addEventListener("click", () => { form.reset(); fill(SAMPLE); writeStore(sessionStorage, "fairshot.profile", profile()); showProgress(); clearResults(); });
+document.getElementById("sample-student").addEventListener("click", () => { form.reset(); fill(SAMPLE); writeStore("sessionStorage", "fairshot.profile", profile()); showProgress(); clearResults(); });
 showProgress();
 
 const planEl = document.getElementById("plan");
-const loadedPlan = readStore(localStorage, "fairshot.plan", []);
-const store = { plan: Array.isArray(loadedPlan) ? loadedPlan.filter((p) => p && typeof p.id === "string" && typeof p.name === "string") : [] };
-store.save = () => { writeStore(localStorage, "fairshot.plan", store.plan); renderPlan(); if (lastMatches) store.showMatches(lastMatches); };
+const loadedPlan = readStore("localStorage", "fairshot.plan", []);
+// Rebuild saved cards from the catalogue. Never trust cached links or dates.
+const catalog = new Map(data.scholarships.map(s => [s.id, s]));
+const ids = new Set(Array.isArray(loadedPlan) ? loadedPlan.map(p => p?.id) : []);
+const store = { plan: [...ids].map(id => catalog.get(id)).filter(Boolean).map(s => ({
+  id: s.id, name: s.name, deadline: s.deadline || null, amount: amountText(s), url: s.url || null
+})) };
+store.save = () => { writeStore("localStorage", "fairshot.plan", store.plan); renderPlan(); if (lastMatches) store.showMatches(lastMatches); };
 document.getElementById("clear-plan").addEventListener("click", () => { store.plan = []; store.save(); });
 function renderPlan() {
   planEl.replaceChildren(...[...store.plan].sort(byDeadline).map((s) => {
@@ -97,6 +102,7 @@ function matchCard(s, { gate = false } = {}) {
   return make("li", { className: "match" + (gate ? " gated" : "") },
     make("div", { className: "match-top" }, make("strong", {}, title), make("span", { className: "badge", textContent: s.id })),
     make("div", { className: "meta", textContent: `${s.amount} · ${s.deadline ? "due " + s.deadline : "deadline not posted yet"}` }),
+    ...(s.deadline_note ? [make("div", { className: "meta", textContent: s.deadline_note })] : []),
     ...(gate ? [make("div", { className: "gate", textContent: "Check first: " + s.gate })] : []),
     ...(s.why ? [make("div", { className: "why", textContent: (gate ? "Rules met so far: " : "Why: ") + s.why })] : []),
     ...(s.also_check ? [make("div", { className: "also", textContent: "Also check: " + s.also_check })] : []),

@@ -48,15 +48,18 @@ export function openAICompatible({ baseUrl, model, apiKey = "", fetchFn = global
 export async function readStream(body, onDelta = () => {}) {
   const reader = body.getReader();
   const decoder = new TextDecoder();
+  let complete = false;
   let buf = "";
   let content = "";
   const calls = []; // by index: { id, name, args }
   const handle = (line) => {
     if (!line.startsWith("data:")) return;
     const payload = line.slice(5).trim();
-    if (!payload || payload === "[DONE]") return;
+    if (!payload) return;
+    if (payload === "[DONE]") { complete = true; return; }
     let ev;
-    try { ev = JSON.parse(payload); } catch { return; }
+    try { ev = JSON.parse(payload); } catch { throw new Error("Malformed provider stream."); }
+    if (ev.choices?.[0]?.finish_reason != null) complete = true;
     if (ev.error) throw new Error(`The AI provider sent an error: ${String(ev.error.message || ev.error).slice(0, 200)}`);
     const delta = ev.choices?.[0]?.delta || {};
     if (typeof delta.content === "string" && delta.content) { content += delta.content; onDelta(delta.content); }
@@ -83,6 +86,7 @@ export async function readStream(body, onDelta = () => {}) {
     }
     buf += decoder.decode();
     if (buf.trim()) handle(buf.trim());
+    if (!complete) throw new Error("The provider stream ended before the reply was complete.");
   } catch (e) {
     try { await reader.cancel(); } catch { /* already closed */ }
     if (e?.name === "AbortError") throw e;
@@ -116,14 +120,14 @@ function toCall(id, name, raw) {
 // Kept in sessionStorage: the key is forgotten when the tab closes (safer on shared
 // school computers). "Delete setup" removes it at once.
 const KEY = "fairshot.ai-profile";
-export function loadProfile(storage = globalThis.sessionStorage) {
-  try { return JSON.parse(storage.getItem(KEY) || "null"); } catch { return null; }
+export function loadProfile(storage) {
+  try { return JSON.parse((storage ?? globalThis.sessionStorage).getItem(KEY) || "null"); } catch { return null; }
 }
-export function saveProfile(profile, storage = globalThis.sessionStorage) {
-  try { storage.setItem(KEY, JSON.stringify({ baseUrl: profile.baseUrl, model: profile.model, apiKey: profile.apiKey })); return true; } catch { return false; }
+export function saveProfile(profile, storage) {
+  try { (storage ?? globalThis.sessionStorage).setItem(KEY, JSON.stringify({ baseUrl: profile.baseUrl, model: profile.model, apiKey: profile.apiKey })); return true; } catch { return false; }
 }
-export function deleteProfile(storage = globalThis.sessionStorage) {
-  try { storage.removeItem(KEY); } catch { /* storage blocked */ }
+export function deleteProfile(storage) {
+  try { (storage ?? globalThis.sessionStorage).removeItem(KEY); } catch { /* storage blocked */ }
 }
 
 // Loopback hosts may skip the key (a local Ollama). Parsed, not substring-matched.

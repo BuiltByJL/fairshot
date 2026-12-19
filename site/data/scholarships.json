@@ -108,6 +108,8 @@
     },
     {
       "id": "FS-05",
+      "other_gate": "Confirm U.S. nationality or citizenship of the Marshall Islands, Micronesia or Palau.",
+      "closes_at": "2027-01-15T23:59:00-05:00",
       "name": "APIA Scholarship",
       "sponsor": "APIA Scholars",
       "url": "https://apiascholars.org/scholarships/",
@@ -157,6 +159,7 @@
     },
     {
       "id": "FS-07",
+      "closes_at": "2026-10-01T23:59:00-07:00",
       "name": "QuestBridge National College Match",
       "sponsor": "QuestBridge",
       "url": "https://www.questbridge.org/apply-to-college/programs/national-college-match",
@@ -207,6 +210,7 @@
     },
     {
       "id": "FS-09",
+      "closes_at": "2027-01-14T17:00:00-05:00",
       "name": "Jackie Robinson Foundation Scholarship",
       "sponsor": "Jackie Robinson Foundation",
       "url": "https://jackierobinson.org/apply/",
@@ -236,6 +240,7 @@
     },
     {
       "id": "FS-10",
+      "other_gate": "Confirm qualifying Dreamer status, arrival date, federal aid ineligibility and partner college.",
       "name": "TheDream.US National Scholarship",
       "sponsor": "TheDream.US",
       "url": "https://www.thedream.us/scholarships/national-scholarship/",
@@ -261,6 +266,7 @@
     },
     {
       "id": "FS-11",
+      "other_gate": "You must be authorized to work in the U.S. An EAD counts.",
       "name": "Amazon Future Engineer Scholarship",
       "sponsor": "Amazon",
       "url": "https://www.amazonfutureengineer.com/scholarships",
@@ -295,6 +301,7 @@
     },
     {
       "id": "FS-12",
+      "closes_at": "2026-10-15T16:00:00-06:00",
       "name": "Daniels Scholarship Program",
       "sponsor": "Daniels Fund",
       "url": "https://danielsfund.org/our-work/scholarships/",
@@ -379,6 +386,7 @@
     },
     {
       "id": "FS-15",
+      "closes_at": "2027-01-05T17:00:00-08:00",
       "name": "Live Mas Scholarship",
       "sponsor": "Taco Bell Foundation",
       "url": "https://www.tacobellfoundation.org/live-mas-scholarship/",
@@ -399,6 +407,7 @@
     },
     {
       "id": "FS-16",
+      "opens_on": "2027-01-15",
       "name": "Hagan Scholarship (Spring 2027 round)",
       "sponsor": "Hagan Scholarship Foundation",
       "url": "https://haganscholarships.org/application/",
@@ -427,6 +436,7 @@
     },
     {
       "id": "FS-17",
+      "opens_on": "2027-02-08",
       "name": "SWE Emerging First Year Scholars",
       "sponsor": "Society of Women Engineers",
       "url": "https://swe.org/scholarships/",
@@ -451,6 +461,7 @@
     },
     {
       "id": "FS-18",
+      "closes_at": "2027-01-07T15:00:00-05:00",
       "name": "GE-Reagan Foundation Scholarship",
       "sponsor": "Ronald Reagan Presidential Foundation and Institute",
       "url": "https://www.reaganfoundation.org/education/ge-reagan-foundation-scholarship",
@@ -507,6 +518,7 @@
     },
     {
       "id": "FS-20",
+      "other_gate": "Confirm legal residency or DREAMer/DACA status.",
       "name": "McDonald's HACER National Scholarship",
       "sponsor": "McDonald's",
       "url": "https://www.mcdonalds.com/us/en-us/community/hacer/eligibility-and-requirements.html",
@@ -537,6 +549,7 @@
     },
     {
       "id": "FS-21",
+      "closes_at": "2027-01-31T23:59:00-05:00",
       "name": "Union Plus Scholarship",
       "sponsor": "Union Plus Education Foundation",
       "url": "https://www.unionplus.org/benefits/education/union-plus-scholarships",
@@ -555,6 +568,7 @@
     },
     {
       "id": "FS-22",
+      "opens_on": "2027-02-01",
       "name": "American Indian College Fund Scholarships (high school seniors)",
       "sponsor": "American Indian College Fund",
       "url": "https://collegefund.org/students/scholarships/",
@@ -603,6 +617,7 @@
     },
     {
       "id": "FS-24",
+      "closes_at": "2027-02-01T11:59:00-08:00",
       "name": "Elks National Foundation Legacy Awards",
       "sponsor": "Elks National Foundation",
       "url": "https://www.elks.org/scholars/scholarships/Legacy.cfm",
@@ -645,13 +660,14 @@
     },
     {
       "id": "FS-26",
+      "opens_on": "2027-01-01",
       "name": "Marine Corps Scholarship Foundation Undergraduate Scholarship",
       "sponsor": "Marine Corps Scholarship Foundation",
       "url": "https://www.mcsf.org/apply/eligibility/",
       "checked_on": "2026-12-17",
       "amount": "Average award $5,000 per student per year",
       "deadline": "2027-03-01",
-      "deadline_note": "The apply page says the undergraduate application is open annually from January 1 until March 1; it is not open yet.",
+      "deadline_note": "The apply page says the undergraduate application is open annually from January 1 until March 1.",
       "tags": [
         "need-based",
         "any-major"
@@ -665,7 +681,6 @@
       },
       "rules_text": "For children and stepchildren of active-duty, reserve or honorably discharged veteran U.S. Marines, or of certain Navy Corpsmen, Chaplains or Religious Program Specialists who served with Marine units. You need at least a 2.0 GPA and family income of $134,000 or less (2025 tax year).",
       "also_check": "Your parent or stepparent must be (or have been) a Marine or a Navy Corpsman, Chaplain or Religious Program Specialist attached to a Marine unit, with an honorable discharge if a veteran. You must have a high school diploma by August 1, 2027 and not attend a federal service academy.",
-      "status": "not_yet_open",
       "gate": "Your parent or stepparent must be a current or honorably discharged U.S. Marine, or a Navy Corpsman, Chaplain or Religious Program Specialist who served with a Marine unit."
     },
     {
@@ -688,6 +703,8 @@
     },
     {
       "id": "FS-28",
+      "opens_on": "2027-04-01",
+      "closes_at": "2027-04-30T23:59:00-05:00",
       "name": "Shawn Carter Foundation National Scholarship",
       "sponsor": "Shawn Carter Foundation",
       "url": "https://shawncartersf.com/scholarship/",
@@ -695,7 +712,7 @@
       "amount": "Up to $15,000 per student from admission to graduation",
       "amount_note": "The amount comes from the foundation's homepage (https://shawncartersf.com/), read the same day.",
       "deadline": "2027-04-30",
-      "deadline_note": "Page says the application is closed and reopens April 1; the FAQ says it is due April 30 (11:59 PM EST). No year is printed, so the date is based on that yearly pattern.",
+      "deadline_note": "Page says the application reopens April 1; the FAQ says it is due April 30 (11:59 PM EST). No year is printed, so the date is based on that yearly pattern.",
       "tags": [
         "need-based",
         "community",
@@ -712,8 +729,7 @@
         "need_based": true
       },
       "rules_text": "For students 25 or younger, including high school seniors, pursuing a first undergraduate degree at a 2-year, 4-year, vocational or trade school who are U.S. citizens or permanent residents with at least a 2.0 GPA. The page lists household income of no more than $75,000, and winners must do community service and mentoring.",
-      "also_check": "You must be 25 or younger and must show proof that you will enroll at an accredited institution. The application only opens April 1, so it is not available during January.",
-      "status": "not_yet_open"
+      "also_check": "You must be 25 or younger and must show proof that you will enroll at an accredited institution. The application only opens April 1, so it is not available during January."
     },
     {
       "id": "FS-29",
@@ -737,6 +753,7 @@
     },
     {
       "id": "FS-30",
+      "gpa_exclusive": true,
       "name": "ANS Incoming Freshman Scholarship",
       "sponsor": "American Nuclear Society",
       "url": "https://www.ans.org/scholarships/freshman/",

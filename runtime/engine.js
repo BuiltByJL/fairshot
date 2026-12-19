@@ -173,6 +173,8 @@ export function createRuntime(opts) {
     if (problems.length) return { status: "error", error: `invalid arguments: ${problems.join("; ")}` };
     const requestId = newId();
     const effect = action.effect || "read";
+    const writeKey = JSON.stringify([env.origin, actionName, Object.entries(args).sort(([a], [b]) => a.localeCompare(b))]);
+    if (effect !== "read" && ctx.uncertain.has(writeKey)) return ctx.uncertain.get(writeKey);
     if (effect !== "read" && action.preflight) {
       // The site can refuse a write before the visitor is asked (e.g. an empty plan).
       const pre = await action.preflight(args);
@@ -197,7 +199,11 @@ export function createRuntime(opts) {
       return { status: "succeeded", requestId, result };
     } catch (e) {
       // A write that timed out may have happened: report unknown, never retry it.
-      if (effect !== "read" && e.message === "timeout") return { status: "unknown", requestId };
+      if (effect !== "read") {
+        const outcome = { status: "unknown", requestId };
+        ctx.uncertain.set(writeKey, outcome);
+        return outcome;
+      }
       return { status: "error", requestId, error: e.message };
     } finally {
       clearTimeout(timer);
@@ -337,7 +343,7 @@ export function createRuntime(opts) {
       let timer = setTimeout(() => stop("time limit reached"), limits.maxElapsedMs);
       const onOuterAbort = () => stop("you stopped it");
       if (signal) { if (signal.aborted) onOuterAbort(); else signal.addEventListener("abort", onOuterAbort, { once: true }); }
-      const ctx = { start: Date.now(), depth: 0, stack: selfUrl ? [normalizeUrl(selfUrl)] : [], counter: { invocations: 0, remote: 0, mcp: 0 }, mcp: new Map(), onDelta, onReset, signal: ctrl.signal, stopReason: () => stopReason };
+      const ctx = { uncertain: new Map(), start: Date.now(), depth: 0, stack: selfUrl ? [normalizeUrl(selfUrl)] : [], counter: { invocations: 0, remote: 0, mcp: 0 }, mcp: new Map(), onDelta, onReset, signal: ctrl.signal, stopReason: () => stopReason };
       // Time the visitor spends reading a consent or confirm box does not count.
       ctx.human = async (fn) => {
         clearTimeout(timer);

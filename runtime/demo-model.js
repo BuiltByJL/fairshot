@@ -45,7 +45,8 @@ function decide(messages, tools) {
 
 function keywordsFrom(text) {
   const words = ["stem", "engineering", "nursing", "business", "art", "community", "leadership", "first-generation", "computer", "need-based", "service", "any-major"];
-  const out = words.filter((w) => text.includes(w));
+  const tokens = text.split(/[^a-z-]+/);
+  const out = words.filter((w) => tokens.includes(w));
   if (/first[- ]gen/.test(text) && !out.includes("first-generation")) out.push("first-generation");
   if (/\bscience|\bmath|\btech/.test(text) && !out.includes("stem")) out.push("stem");
   return out.join(" ");
