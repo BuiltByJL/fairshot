@@ -211,3 +211,53 @@ test("BYOK client refuses to call without a key, with a clear setup error", asyn
   const llm = openAICompatible({ baseUrl: "https://x/v1", model: "m", apiKey: "", fetchFn: async () => { throw new Error("should not call"); } });
   await assert.rejects(llm.chat({ messages: [], tools: [] }), /Setup needed/);
 });
+
+for (const [reason, limits] of [
+  ["step limit", { maxSteps: 2 }],
+  ["agent call limit", { maxInvocations: 1 }],
+  ["composition depth limit", { maxDepth: 0 }],
+  ["you stopped it", {}],
+  ["time limit", { maxElapsedMs: 20 }],
+]) {
+  test(`nested ${reason} ends the run before another tool or reply`, async () => {
+    const controller = new AbortController();
+    const batch = { tool_calls: [
+      ...toolCall("eligibility_checker", { request: "check" }).tool_calls,
+      ...toolCall("website_check_eligibility").tool_calls,
+    ] };
+    const llm = scripted([batch, async () => {
+      if (reason === "you stopped it") controller.abort();
+      if (reason === "time limit") await new Promise(resolve => setTimeout(resolve, 40));
+      return toolCall("website_check_eligibility");
+    }, toolCall("website_check_eligibility"), say("continued")]);
+    const { rt, traces } = fairRuntime(llm, { limits });
+    const out = await rt.run({ network: fairNet, frontMan: "fairshot_desk", request: "check", signal: controller.signal });
+    assert.equal(out.status, "error");
+    assert.match(out.error, new RegExp(reason));
+    assert.equal(traces.filter(t => t.type === "tool_call" && t.agent === "fairshot_desk").length, 1);
+    assert.equal(llm.seen.filter(t => t.agent === "fairshot_desk").length, 1);
+  });
+}
+
+test("partner limits stop the caller but an offline partner is recoverable", async () => {
+  const peer = toolCall(peerToolName(FAIR + "/fairshot"), { request: "check" });
+  const relay = m => say(m.at(-1).content);
+  const offline = counselorRuntime(scripted([peer, relay]), { fetchJson: async () => { throw new Error("offline"); } });
+  assert.match((await offline.run()).text, /offline/);
+  for (const limits of [{ maxInvocations: 1 }, { maxRemoteCalls: 0 }]) {
+    const result = await counselorRuntime(scripted([peer, relay]), { limits }).run();
+    assert.equal(result.status, "error");
+    assert.match(result.error, /limit|too many partner/);
+  }
+});
+
+test("Stop during a long demo reply prevents further streamed words", async () => {
+  const controller = new AbortController();
+  let pieces = 0;
+  const model = demoModel({ delayMs: 0 });
+  await assert.rejects(model.chat({
+    messages: [{ role: "user", content: "help" }], tools: [], signal: controller.signal,
+    onDelta: () => { pieces++; controller.abort(); },
+  }), { name: "AbortError" });
+  assert.equal(pieces, 1);
+});

@@ -54,3 +54,41 @@ test("every major a scholarship requires can be picked in the profile form", asy
   const options = new Set([...html.match(/<select name="major">([\s\S]*?)<\/select>/)[1].matchAll(/<option>([^<]+)<\/option>/g)].map((m) => m[1]));
   for (const s of data.scholarships) for (const m of s.criteria?.majors || []) assert.ok(options.has(m), `${s.id} needs major "${m}" but the form cannot pick it`);
 });
+
+const senior = { state: "NY", grad_year: 2027, gpa: 3.6, major: "computer science", citizenship: "US citizen", lunch: "free_reduced", first_gen: true };
+
+test("judging week: surface age, nuclear interest and military restrictions before claiming a match", () => {
+  const r = checkAll(data.scholarships, senior, "", "2027-01-18");
+  for (const [id, requirement] of [["FS-20", /under 21/i], ["FS-30", /nuclear/i], ["FS-26", /Marine/], ["FS-16", /240/]]) {
+    assert.match(r.check_first.find(s => s.id === id)?.gate || "", requirement, id);
+  }
+});
+
+test("spring additions have source rows and a real open window during judging", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const log = await readFile(new URL("../site/data/SOURCES-LOG.md", import.meta.url), "utf8");
+  const additions = data.scholarships.filter(s => s.id >= "FS-31" && s.id <= "FS-40");
+  assert.equal(additions.length, 10);
+  for (const s of additions) {
+    const row = log.split("\n").find(line => line.startsWith("| " + s.id + " |"));
+    assert.ok(row?.includes(s.url) && /"[^"]+"/.test(row), s.id);
+    assert.equal(s.checked_on, "2026-12-19");
+    assert.ok(s.deadline > "2027-01-18" && s.deadline <= "2027-05-31");
+    const r = checkAll([s], { ...senior, gpa: 4, major: "business" }, "", "2027-01-18");
+    assert.equal(r.eligible.length + r.check_first.length, 1, s.id);
+    assert.equal(r.eligible.length, s.id === "FS-31" ? 1 : 0, s.id);
+    if (s.closes_at) {
+      const end = Date.parse(s.closes_at);
+      assert.equal(checkAll([s], senior, "", new Date(end - 1)).closed, 0);
+      assert.equal(checkAll([s], senior, "", new Date(end + 1)).closed, 1);
+    }
+  }
+});
+
+test("the assistant reports the range of source dates when records differ", async () => {
+  const { createSiteActions } = await import("../site/site-actions.js");
+  const { summarize } = await import("../runtime/demo-model.js");
+  const actions = createSiteActions({ data, store: { plan: [] }, today: () => "2027-01-18" });
+  const result = await actions.check_eligibility.handler({}, { sly: senior });
+  assert.match(summarize(JSON.stringify({ result })), /2026-12-17 to 2026-12-19/);
+});

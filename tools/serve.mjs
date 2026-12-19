@@ -16,6 +16,7 @@ export function makeServer(siteDir, { frameAncestors = [] } = {}) {
     try { path = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { res.writeHead(400).end(); return; }
     let file;
     if (path.startsWith("/runtime/")) file = join(root, "runtime", normalize(path.slice(9)));
+    else if (path === "/js/eligibility.js") file = join(root, "site/js/eligibility.js");
     else if (path === "/styles.css") file = join(root, "site", "styles.css");
     else file = join(root, siteDir, normalize(path === "/" ? "/index.html" : path));
     if (!file.startsWith(root.endsWith(sep) ? root : root + sep) || file.includes("..")) { res.writeHead(400).end(); return; }

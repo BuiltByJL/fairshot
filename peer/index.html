@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:*; frame-src http://localhost:*">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src http://localhost:8090">
 <title>Counselor Desk (demo partner site)</title>
 <link rel="stylesheet" href="./styles.css">
 </head>
@@ -11,9 +11,26 @@
 <header class="top">
   <a class="brand" href="./">Counselor Desk</a>
   <span class="tag">Demo partner site · calls FairShot</span>
+  <a class="partner" href="http://localhost:8090/" rel="noreferrer">Back to FairShot</a>
 </header>
 <main>
   <h1 class="visually-hidden">Counselor Desk: find scholarships for a student through the FairShot partner site</h1>
+  <section class="card private" aria-labelledby="private-title">
+    <h2 id="private-title">Find scholarships without sending a student profile</h2>
+    <p class="hint">Get public rules from FairShot. Try different details for student #4 here, without using chat or an AI provider.</p>
+    <button type="button" id="private-load">Check privately</button>
+    <span id="private-status" role="status"></span>
+    <div id="private-panel" hidden>
+      <fieldset id="local-fields"><legend>Use these sample details only on this page</legend></fieldset>
+      <p class="hint">Try turning lunch status off. Changes use the same rules without contacting FairShot again.</p>
+      <p id="local-count" class="profile-progress" role="status"></p>
+      <p id="impact" aria-live="polite"></p>
+      <button type="button" class="secondary small" id="minimize"></button>
+      <p class="hint">Keeps the same matches. More awards may need information. Lunch status is only a clue about financial need. Confirm all rules with each sponsor.</p>
+      <div id="local-results"></div>
+      <details class="trace-box"><summary>What crossed between sites?</summary><ol id="private-trace" class="trace"></ol></details>
+    </div>
+  </section>
   <div class="grid two">
     <section class="card">
       <h2>Student #4 (demo)</h2>
@@ -21,7 +38,7 @@
         <dt>State</dt><dd>NY</dd><dt>Class of</dt><dd>2027</dd><dt>GPA</dt><dd>3.6</dd><dt>Major</dt><dd>engineering</dd><dt>Citizenship</dt><dd>US citizen</dd>
         <dt>Lunch status</dt><dd>free/reduced</dd><dt>First-gen</dt><dd>yes</dd>
       </dl>
-      <p class="hint"><strong>Shared with FairShot:</strong> state, class, GPA, major, citizenship.<br><strong>Never shared:</strong> lunch status, first-gen, income. (Set by this site's <code>allow</code> rule.)</p>
+      <p class="hint"><strong>In chat only, if approved:</strong> state, class, GPA, major, citizenship.<br><strong>Never shared:</strong> lunch status, first-gen, income. (Set by this site's <code>allow</code> rule.)</p>
     </section>
     <section class="card assistant" id="assistant" aria-label="Counselor assistant"></section>
   </div>

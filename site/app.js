@@ -1,6 +1,6 @@
 import { mountAssistant } from "./runtime/ui.js";
 import { createSiteActions } from "./site-actions.js";
-import { byDeadline, amountText } from "./js/eligibility.js";
+import { byDeadline, amountText, sourceDates } from "./js/eligibility.js";
 import { runSelfTests } from "./js/self-test.js";
 import { createRuntime } from "./runtime/engine.js";
 
@@ -11,7 +11,7 @@ const entry = manifest.networks[0];
 const banner = document.getElementById("sample-banner");
 banner.textContent = data.scholarships.some((s) => s.sample)
   ? "Heads up: this build uses SAMPLE scholarships with made-up names, to show how it works."
-  : `${data.scholarships.length} real national scholarships, each read on its official page on ${data.checked_on}. Always confirm on the official page before applying.`;
+  : `${data.scholarships.length} scholarships in the catalog. Official pages checked ${sourceDates(data)}. Confirm details before applying.`;
 banner.classList.toggle("ok", !data.scholarships.some((s) => s.sample));
 const trustedLinks = new Set(data.scholarships.map((s) => s.url).filter(Boolean));
 
@@ -38,12 +38,18 @@ function profile() {
 const FIELDS = [...new Set([...form.elements].map((f) => f.name).filter(Boolean))];
 const progress = document.createElement("p");
 progress.className = "profile-progress";
+const sampleButton = document.getElementById("sample-student");
+const firstQuery = Object.assign(document.createElement("button"), { type: "button", className: "chip" });
+let sampleActive = saved._sample === true;
 function showProgress() {
   const n = Object.keys(profile()).length;
-  progress.replaceChildren(`Private profile: ${n} of ${FIELDS.length} filled. `, Object.assign(document.createElement("a"), { href: "#profile-h", textContent: n ? "Edit" : "Fill it in" }));
+  firstQuery.textContent = n ? entry.sample_queries[0] : "See matches for a sample student";
+  sampleButton.hidden = n > 0;
+  progress.replaceChildren(`${sampleActive ? "Sample student" : "Private profile"}: ${n} of ${FIELDS.length} filled. `, Object.assign(document.createElement("a"), { href: "#profile-h", textContent: n ? "Edit" : "Fill it in" }));
   progress.classList.toggle("empty", n === 0);
 }
 form.addEventListener("input", () => {
+  sampleActive = false;
   writeStore("sessionStorage", "fairshot.profile", profile());
   showProgress();
   // Old cards were checked against the old profile: clear them so nothing stale shows.
@@ -58,10 +64,23 @@ function clearResults() {
   document.getElementById("matches-hint").textContent = "Ask the assistant which scholarships you can get. Your matches show up here.";
   assistant?.reset();
 }
-document.getElementById("clear-profile").addEventListener("click", () => { form.reset(); try { sessionStorage.removeItem("fairshot.profile"); } catch { /* blocked */ } showProgress(); clearResults(); });
+document.getElementById("clear-profile").addEventListener("click", () => { sampleActive = false; form.reset(); try { sessionStorage.removeItem("fairshot.profile"); } catch { /* blocked */ } showProgress(); clearResults(); });
 // A made-up student, so a judge can try the site in one click.
 const SAMPLE = { state: "NY", grad_year: 2027, gpa: 3.6, major: "computer science", citizenship: "US citizen", lunch: "free_reduced", first_gen: true };
-document.getElementById("sample-student").addEventListener("click", () => { form.reset(); fill(SAMPLE); writeStore("sessionStorage", "fairshot.profile", profile()); showProgress(); clearResults(); });
+firstQuery.addEventListener("click", () => {
+  if (!Object.keys(profile()).length) {
+    fill(SAMPLE);
+    sampleActive = true;
+    writeStore("sessionStorage", "fairshot.profile", { ...profile(), _sample: true });
+    clearResults();
+  }
+  showProgress();
+  assistant.ask(entry.sample_queries[0]);
+});
+sampleButton.addEventListener("click", () => {
+  firstQuery.click();
+  firstQuery.scrollIntoView({ block: "center" });
+});
 showProgress();
 
 const planEl = document.getElementById("plan");
@@ -140,7 +159,8 @@ assistant = mountAssistant({
   networkName: entry.name,
   actions,
   getSly: profile,
-  sampleQueries: entry.sample_queries,
+  firstQuery,
+  sampleQueries: entry.sample_queries.slice(1),
   isTrustedLink: (u) => trustedLinks.has(u),
   selfUrl: new URL(entry.name, location.href).href,
   intro: progress,
@@ -149,10 +169,11 @@ assistant = mountAssistant({
 // Safety self-test button.
 document.getElementById("run-selftest").addEventListener("click", async (e) => {
   const out = document.getElementById("selftest-results");
-  e.currentTarget.disabled = true;
+  const button = e.currentTarget;
+  button.disabled = true;
   out.replaceChildren(make("li", { textContent: "Running…" }));
   const results = await runSelfTests({ createRuntime, network, manifest, data, frontMan: entry.front_man });
   out.replaceChildren(...results.map((r) => make("li", { className: r.ok ? "pass" : "fail" },
     make("strong", { textContent: (r.ok ? "PASS " : "FAIL ") + r.name }), make("br"), make("span", { className: "meta", textContent: r.detail || "" }))));
-  e.currentTarget.disabled = false;
+  button.disabled = false;
 });

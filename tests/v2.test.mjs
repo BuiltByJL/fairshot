@@ -258,3 +258,31 @@ test("a second message while one is running is refused, not mixed in", async () 
   release();
   assert.equal((await first).text, "done");
 });
+
+test("the partner demo links both ways including on subpath hosts", async () => {
+  const out = await mkdtemp(join(tmpdir(), "fairshot-links-"));
+  const fairshot = "https://a.example/student/", counselor = "https://b.example/desk/";
+  await build({ fairshot, counselor, out });
+  for (const [dir, target] of [["fairshot", counselor], ["counselor", fairshot]]) {
+    const html = await readFile(join(out, dir, "index.html"), "utf8");
+    assert.ok(html.split("</header>")[0].includes(`href="${target}"`), dir + " missing partner link");
+  }
+});
+
+test("both desks allow local and HTTPS providers but only Counselor Desk can frame FairShot", async () => {
+  const { providerUrlAllowed } = await import("../runtime/llm.js");
+  const out = await mkdtemp(join(tmpdir(), "fairshot-csp-"));
+  await build({ fairshot: "https://a.example/", counselor: "https://b.example/", out });
+  for (const [path, frame] of [
+    [new URL("../site/index.html", import.meta.url), "'none'"],
+    [new URL("../peer/index.html", import.meta.url), "http://localhost:8090"],
+    [join(out, "fairshot/index.html"), "'none'"],
+    [join(out, "counselor/index.html"), "https://a.example"],
+  ]) {
+    const html = await readFile(path, "utf8");
+    assert.equal(html.match(/connect-src ([^;"]+)/)[1], "'self' https: http://localhost:* http://127.0.0.1:*");
+    assert.equal(html.match(/frame-src ([^;"]+)/)[1], frame);
+  }
+  for (const u of ["https://example.com", "http://127.0.0.1:11434", "http://localhost:11434"]) assert.ok(providerUrlAllowed(new URL(u)));
+  for (const u of ["http://[::1]:11434", "ftp://localhost", "http://localhost.example.org"]) assert.equal(providerUrlAllowed(new URL(u)), false);
+});

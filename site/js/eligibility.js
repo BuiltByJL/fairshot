@@ -40,6 +40,11 @@ export function checkOne(s, p = {}) {
   return { status, why, fail, missing, ...(otherGate ? { otherGate } : {}) };
 }
 
+export function sourceDates(data) {
+  const dates = [...new Set(data.scholarships.map(s => s.checked_on).filter(Boolean))].sort();
+  return dates.length > 1 ? dates[0] + " to " + dates.at(-1) : dates[0] || data.checked_on || null;
+}
+
 export function localToday(d = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }

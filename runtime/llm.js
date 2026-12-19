@@ -22,7 +22,7 @@ export function openAICompatible({ baseUrl, model, apiKey = "", fetchFn = global
       const body = { model, messages: messages.map(clean), tools: tools.length ? tools : undefined, ...(wantStream ? { stream: true } : {}) };
       const res = await fetchFn(router + "/chat/completions", {
         method: "POST",
-        credentials: "omit",
+        credentials: "omit", redirect: "error",
         signal,
         headers: { "Content-Type": "application/json", ...(wantStream ? { Accept: "text/event-stream" } : {}), ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}) },
         body: JSON.stringify(body),
@@ -133,4 +133,9 @@ export function deleteProfile(storage) {
 // Loopback hosts may skip the key (a local Ollama). Parsed, not substring-matched.
 export function isLoopback(url) {
   try { return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(url).hostname); } catch { return false; }
+}
+
+// Match connect-src on both desks. CSP cannot name a literal IPv6 host.
+export function providerUrlAllowed(url) {
+  return url.protocol === "https:" || (url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname));
 }

@@ -4,19 +4,20 @@
 // call. Never private context, never the visitor's AI key, never cookies.
 const PROTOCOL = "2025-11-25";
 
-export function mcpClient(url, { fetchFn = globalThis.fetch, timeoutMs = 15000 } = {}) {
+export function mcpClient(url, { fetchFn = globalThis.fetch, timeoutMs = 15000, signal } = {}) {
   let session = null;
   let nextId = 1;
   let ready = null;
 
   async function post(body, expectReply = true) {
+    signal?.throwIfAborted();
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
     try {
       const res = await fetchFn(url, {
         method: "POST",
-        credentials: "omit",
-        signal: ctrl?.signal,
+        credentials: "omit", redirect: "error",
+        signal: signal ? AbortSignal.any([signal, ctrl.signal]) : ctrl?.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream", "MCP-Protocol-Version": PROTOCOL, ...(session ? { "Mcp-Session-Id": session } : {}) },
         body: JSON.stringify(body),
       });

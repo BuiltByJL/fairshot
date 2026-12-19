@@ -3,7 +3,7 @@
 // textContent only, never as HTML.
 import { createRuntime } from "./engine.js";
 import { demoModel } from "./demo-model.js";
-import { openAICompatible, PROVIDERS, loadProfile, saveProfile, deleteProfile, isLoopback } from "./llm.js";
+import { openAICompatible, PROVIDERS, loadProfile, saveProfile, deleteProfile, isLoopback, providerUrlAllowed } from "./llm.js";
 
 const el = (tag, props = {}, ...kids) => {
   const n = Object.assign(document.createElement(tag), props);
@@ -11,7 +11,7 @@ const el = (tag, props = {}, ...kids) => {
   return n;
 };
 
-function dialogAsk({ title, lines, yes, no, remember }) {
+export function dialogAsk({ title, lines, yes, no, remember }) {
   return new Promise((resolve) => {
     const opener = document.activeElement;
     const titleId = "ask-" + Math.random().toString(36).slice(2, 8);
@@ -65,7 +65,7 @@ export function bridgeCaller({ loadTimeoutMs = 8000, callTimeoutMs = 10000 } = {
     if (!p || e.origin !== p.origin || e.source !== p.win) return;
     pending.delete(e.data.id);
     clearTimeout(p.timer);
-    e.data.ok ? p.resolve(e.data.result) : p.reject(new Error(e.data.error || "partner refused"));
+    e.data.ok === true ? p.resolve(e.data.result) : p.reject(new Error(e.data.error || "partner refused"));
   });
   function frameFor(bridgeUrl) {
     let f = frames.get(bridgeUrl);
@@ -82,9 +82,11 @@ export function bridgeCaller({ loadTimeoutMs = 8000, callTimeoutMs = 10000 } = {
     }
     return f;
   }
-  return async ({ origin, bridgeUrl, action, args, sly }) => {
+  return async ({ origin, bridgeUrl, action, args, sly, signal }) => {
     if (new URL(bridgeUrl).origin !== origin) throw new Error("partner bridge must be on the partner's origin");
+    signal?.throwIfAborted();
     const iframe = await frameFor(bridgeUrl);
+    signal?.throwIfAborted();
     const id = globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2) + Date.now();
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => { if (pending.delete(id)) reject(new Error("partner bridge timed out")); }, callTimeoutMs);
@@ -106,7 +108,7 @@ export function renderText(node, text, isTrustedLink = () => false) {
   }
 }
 
-export function mountAssistant({ root, title, siteOrigin, manifest, links, network, frontMan, networkName, actions, getSly, sampleQueries = [], isTrustedLink, intro = null, placeholder = "Ask about scholarships…", selfUrl = null }) {
+export function mountAssistant({ root, title, siteOrigin, manifest, links, network, frontMan, networkName, actions, getSly, sampleQueries = [], firstQuery = null, isTrustedLink, intro = null, placeholder = "Ask about scholarships…", selfUrl = null }) {
   const log = el("div", { className: "log", role: "log", ariaLive: "polite" });
   const traceList = el("ol", { className: "trace" });
   const status = el("p", { className: "mode" });
@@ -159,25 +161,17 @@ export function mountAssistant({ root, title, siteOrigin, manifest, links, netwo
     while (traceList.children.length > 200) traceList.firstChild.remove();
   };
   const partnerBridge = bridgeCaller();
-  const partnerLinks = new Set();
-  const siteTrusts = isTrustedLink || (() => false);
-  const trusts = (u) => siteTrusts(u) || partnerLinks.has(u);
+  const trusts = isTrustedLink || (() => false);
   const runtime = createRuntime({
     siteOrigin, manifest, links, actions, llm: { describe: () => llm.describe(), chat: (a) => llm.chat(a) },
-    consent: ({ origin, purpose, preview, fields = [] }) => dialogAsk({ title: "Contact another site?", lines: [["Site", origin], ["Why", purpose], ["Private fields it gets", fields.length ? fields.join(", ") : "none"], ["Never sent", "your AI key, this chat, any other field"], ["Your question", `${preview} (stays with your own AI)`]], yes: "Allow once", remember: "Allow for this visit", no: "Don't allow" }),
+    consent: ({ origin, purpose, preview, fields = [] }) => dialogAsk({ title: "Contact another site?", lines: [["Site", origin], ["Why", purpose], ["Private fields it gets", fields.length ? fields.join(", ") : "none"], ["What it can see", "The fields above and tool arguments, which may include words from your question. Your AI key stays with your provider."], ["Request preview", preview]], yes: "Allow once", remember: "Allow for this visit", no: "Don't allow" }),
     confirm: ({ action, origin, args, description, summary }) => dialogAsk({ title: summary || "Confirm this action", lines: [...(summary ? [] : [["What it does", description || ""]]), ["Site", origin], ["Exact action", `${action} ${JSON.stringify(args)}`]], yes: "Confirm", no: "Cancel" }),
-    // Links that come back from an approved, origin-checked partner action may be
-    // shown as links too (nothing else from a partner is trusted).
-    bridgeCall: async (msg) => {
-      const result = await partnerBridge(msg);
-      for (const u of JSON.stringify(result ?? "").match(/https:\/\/[^\s"\\<>]+/g) || []) partnerLinks.add(u);
-      return result;
-    },
+    bridgeCall: partnerBridge,
     onTrace: traceShow,
   });
   // Switching models keeps the same runtime: the conversation and approvals stay.
   function applyProfile(p) {
-    if (p && p.baseUrl && p.model) {
+    if (p && p.baseUrl && p.model && URL.canParse(p.baseUrl) && providerUrlAllowed(new URL(p.baseUrl))) {
       llm = openAICompatible({ baseUrl: p.baseUrl, model: p.model, apiKey: p.apiKey || "", needsKey: !isLoopback(p.baseUrl) });
       status.textContent = `Using your AI: ${p.model} (${new URL(p.baseUrl).host})`;
       baseUrl.value = p.baseUrl; model.value = p.model;
@@ -201,7 +195,7 @@ export function mountAssistant({ root, title, siteOrigin, manifest, links, netwo
     if (provider.value === "demo") { deleteProfile(); applyProfile(null); settings.open = false; return; }
     let url;
     try { url = new URL(baseUrl.value.trim()); } catch { settingsMsg.textContent = "Enter the provider's full URL, starting with https://"; return; }
-    if (url.protocol !== "https:" && !isLoopback(url.href)) { settingsMsg.textContent = "Use an https:// URL (plain http is only allowed for this computer, like a local Ollama)."; return; }
+    if (!providerUrlAllowed(url)) { settingsMsg.textContent = "Use HTTPS or, for a local model, http://localhost or http://127.0.0.1."; return; }
     if (!model.value.trim()) { settingsMsg.textContent = "Enter a model name."; return; }
     // A blank key box keeps the key already saved for this same provider.
     const old = loadProfile();
@@ -259,18 +253,20 @@ export function mountAssistant({ root, title, siteOrigin, manifest, links, netwo
         live.remove();
         live = null;
       }
-      bubble(out?.status === "ok" ? "bot" : "bot error", out?.status === "ok" ? out.text : "Stopped: " + (out?.error || "unknown error"));
-      log.scrollTop = log.scrollHeight;
+      const answer = bubble(out?.status === "ok" ? "bot" : "bot error", out?.status === "ok" ? out.text : "Stopped: " + (out?.error || "unknown error"));
+      // Long replies lead with the best match. Leave that line in view.
+      if (answer.offsetHeight > log.clientHeight) log.scrollTop -= answer.offsetHeight - log.clientHeight + 10;
       busy = false;
       stopper = null;
       send.hidden = false; stopBtn.hidden = true;
       for (const c of chips.children) c.disabled = false;
-      input.focus();
+      input.focus({ preventScroll: true });
     }
   }
   form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); });
 
   const chips = el("div", { className: "chips" });
+  if (firstQuery) chips.append(firstQuery);
   for (const q of sampleQueries) chips.append(el("button", { type: "button", className: "chip", textContent: q, onclick: () => ask(q) }));
   const traceBox = el("details", { className: "trace-box" }, el("summary", { textContent: "What the agents did (trace)" }), traceList);
   root.append(el("h2", { textContent: title }), status, ...(intro ? [intro] : []), settings, chips, log, form, traceBox);

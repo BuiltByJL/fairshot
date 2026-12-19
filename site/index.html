@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:*; frame-src http://localhost:*">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'none'">
 <title>FairShot: scholarships you actually qualify for</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="alternate" type="application/json" href="./agent-manifest.json" title="Agent manifest">
@@ -13,6 +13,7 @@
 <header class="top">
   <a class="brand" href="./">FairShot</a>
   <span class="tag">Scholarship desk · open agentic website</span>
+  <a class="partner" href="http://localhost:8091/" rel="noreferrer">Try Counselor Desk with zero fields shared</a>
 </header>
 <main>
   <section class="hero">

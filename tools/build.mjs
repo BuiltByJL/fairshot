@@ -39,6 +39,9 @@ export async function build({ fairshot, counselor, out = join(root, "dist"), all
   for (const d of [fairDir, counselorDir]) await copyTree(join(root, "runtime"), join(d, "runtime"));
   await cp(join(root, "site/styles.css"), join(counselorDir, "styles.css"));
 
+  await mkdir(join(counselorDir, "js"), { recursive: true });
+  await cp(join(root, "site/js/eligibility.js"), join(counselorDir, "js/eligibility.js"));
+
   const editJson = async (file, fn) => { const j = JSON.parse(await readFile(file, "utf8")); fn(j); await writeFile(file, JSON.stringify(j, null, 2) + "\n"); };
   const fairNetUrl = fairBase + "fairshot";
   await editJson(join(fairDir, "agent-manifest.json"), (m) => { m.actions.bridge_origins = [counselorOrigin]; });
@@ -51,12 +54,12 @@ export async function build({ fairshot, counselor, out = join(root, "dist"), all
 
   // Page security policy: the counselor page may frame only FairShot's bridge.
   const csp = (frameSrc) => `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src ${frameSrc}`;
-  const setCsp = async (file, frameSrc) => {
-    const html = await readFile(file, "utf8");
+  const setPage = async (file, frameSrc, partner) => {
+    const html = (await readFile(file, "utf8")).replace(/class="partner" href="[^"]*"/, () => `class="partner" href="${partner.replaceAll("&", "&amp;")}"`);
     await writeFile(file, html.replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*(")/, `$1${csp(frameSrc)}$2`));
   };
-  await setCsp(join(fairDir, "index.html"), "'none'");
-  await setCsp(join(counselorDir, "index.html"), fairOrigin);
+  await setPage(join(fairDir, "index.html"), "'none'", counselorBase);
+  await setPage(join(counselorDir, "index.html"), fairOrigin, fairBase);
 
   // Header files for hosts that read them (Netlify, Cloudflare Pages). GitHub Pages
   // ignores them; .nojekyll stops it from hiding files.

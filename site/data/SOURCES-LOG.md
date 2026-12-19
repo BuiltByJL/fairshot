@@ -1,5 +1,7 @@
 # Sources log: scholarships.candidate.json
 
+See the [December 19 review of FS-01 through FS-20](RECHECK-FS01-20.md) for updated rules, deadlines, award amounts and source quotes. FS-17 could not be reopened. Earlier entries below are historical.
+
 Checked on: 2026-12-17. Every page below was loaded on this date. I used Scrapling (plain request, or its browser when the plain request came back empty). The Hagan pages were read with a direct HTTP request because Scrapling's text extraction returned nothing. Quotes are kept under 15 words.
 
 ## Kept (17)
@@ -83,3 +85,26 @@ Round 3 tried and dropped:
 - **NSA Stokes Scholarship**: the official intelligencecareers.gov page returned "can't find the page".
 - **Foot Locker Scholar Athletes**: no official 2027 page found. Search only returned aggregators.
 - Note by Claude (2026-12-17, re-read https://www.ans.org/scholarships/freshman/): this scholarship page itself says "Last modified October 12, 2022" (the Nov 16, 2026 date above is for the separate applications page, which Claude did not re-read). FS-30 deadline_note now says to confirm the 2027 date. UNVERIFIED: the applications page date.
+
+## Round 4 (2026-12-19): national awards open during judging
+
+Checked on: 2026-12-19. AI assistance was used to read public sponsor pages and record these rules. Quotes are under 15 words. Application accounts and submissions were not tested.
+
+| ID | Name | URL read | Deadline on page | Amount on page | Doubts |
+|---|---|---|---|---|---|
+| FS-31 | ACF Visionary Scholarship | https://americancollegefoundation.org/college-planning-visionary-scholarship-details/ and https://americancollegefoundation.org/ | "Spring Deadline (received by) March 15, 2027" | $1,000 to $2,500 | Five awards this round. No financial need test or citizenship rule stated. |
+| FS-32 | Technology Addiction Awareness Scholarship | https://www.digitalresponsibility.org/technology-addiction-awareness-scholarship and https://www.digitalresponsibility.org/scholarships and https://www.grantpower.com/digital_app_materialize.cfm?id=unplug | "Deadline: January 30, 2027" | $1,000 | Gate: residency language differs in the form and terms. Do not infer residency from citizenship. |
+| FS-33 | E-waste Scholarship | https://www.digitalresponsibility.org/ewaste-scholarship and https://www.digitalresponsibility.org/scholarships | "Deadline: April 30, 2027" | $1,000 | Gate: sponsor lists citizens or legal residents. Embedded terms unavailable, so verify before applying. |
+| FS-34 | AMS First-Year Undergraduate Scholarship | https://www.ametsoc.org/ams/information-for/students/ams-scholarships-and-fellowships/ams-first-year-undergraduate-scholarship/ | "Applications are due on 31 January 2027" | "$2500 each year" for two years | Gate: specialized degree. No required major inferred from the form options. |
+| FS-35 | David and Laura Miceli Business Scholarship | https://www.dar.org/outreach/scholarships/new-scholarships and https://www.dar.org/national-society/scholarships/general-information and https://blog.dar.org/2026/11/17/opening-doors-opportunity-through-dar-scholarships | "through January 31, 2027, at 11:59 p.m. Hawaii Time" | $5,000 once | Gate: service and exact field. The list includes accounting and economics as well as business and finance. |
+| FS-36 | Richard and Elizabeth Dean Scholarship | https://www.dar.org/national-society/scholarships/merit-scholarship and https://www.dar.org/national-society/scholarships/general-information and https://blog.dar.org/2026/11/17/opening-doors-opportunity-through-dar-scholarships | "through January 31, 2027, at 11:59 p.m. Hawaii Time" | $5,000, renewable | Gate: degree required. The renewal GPA is lower than the initial minimum. |
+| FS-37 | Scholarships for Military Children | https://fisherhouse.org/programs/scholarship-programs/scholarships-for-military-children/ | "February 10th, 2027" at 11:59 pm EST | $2,000 | Gate: military dependency and ID. Selection is tied to commissaries. |
+| FS-38 | Heroes' Legacy Scholarship | https://fisherhouse.org/programs/scholarship-programs/heroes-legacy-scholarship/ | "February 10th, 2027" at 11:59 pm EST | Varies with donations and royalties | Gate: specific service and loss or disability rules. No fixed amount. |
+| FS-39 | Vegetarian Resource Group Scholarship | https://www.vrg.org/student/scholar.htm | "Deadline is February 20, 2027" | One $10,000 and five $5,000 awards plus runner-up prizes | Gate: active promotion of veganism. Runner-up amounts not listed. |
+| FS-40 | AFA Teen Alzheimer's Awareness Scholarship | https://alzfdn.org/scholarship/ | "Deadline is March 1st, 2027 at 5:00pm EST" | Not stated | Gate: residency and immediate enrollment. No amount stated on the form. |
+
+### Rechecks on 2026-12-19
+
+- **FS-20**: https://www.mcdonalds.com/us/en-us/community/hacer.html and https://www.mcdonalds.com/us/en-us/community/hacer/eligibility-and-requirements.html list February 15, 2027 and "under 21 years old". Gate age and full-time eligibility. Neither page states a heritage rule.
+- **FS-30**: https://www.ans.org/scholarships/applications/ requires "an interest in nuclear science and technology" for incoming freshmen. Gate this. Both that page and https://www.ans.org/scholarships/freshman/ list April 1 without a year. Confirm the cycle before applying.
+- **FS-16**: moved the existing income, work and school requirements into the gate. Source date unchanged.

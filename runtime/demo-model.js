@@ -7,10 +7,11 @@ const CODE = /\b([a-z]{1,4}-\d{2,4})\b/i;
 export function demoModel({ delayMs = 12 } = {}) {
   return {
     describe: () => ({ router: "built-in demo (no AI, no network)", model: "fairshot-demo-rules", streaming: true }),
-    async chat({ messages, tools, onDelta }) {
+    async chat({ messages, tools, onDelta, signal }) {
       const reply = decide(messages, tools);
       if (onDelta && reply.content && !reply.tool_calls.length) {
         for (const piece of reply.content.match(/\S+\s*|\s+/g) || []) {
+          signal?.throwIfAborted();
           onDelta(piece);
           if (delayMs) await new Promise((r) => setTimeout(r, delayMs));
         }
@@ -82,7 +83,7 @@ export function summarize(content, { canAdd = false } = {}) {
     } else lines.push("I found no open scholarships you clearly qualify for yet.");
     if (r.check_first?.length) {
       lines.push(`Check one thing first (${r.check_first.length}): they fit what FairShot can check, but have a rule it can't:`);
-      for (const s of r.check_first.slice(0, r.shown_on_page ? 3 : 99)) lines.push(`- ${s.id} ${s.name}: ${s.gate}`);
+      for (const s of r.check_first.slice(0, r.shown_on_page ? 3 : 99)) lines.push(`- ${s.id} ${s.name} (${due(s)}): ${s.gate}`);
       if (r.shown_on_page && r.check_first.length > 3) lines.push(`  (${r.check_first.length - 3} more on the cards)`);
     }
     if (r.maybe?.length) {
@@ -94,7 +95,7 @@ export function summarize(content, { canAdd = false } = {}) {
     if (r.note) lines.push(r.note);
     const saved = r.eligible.filter((s) => s.in_plan).map((s) => s.id);
     if (saved.length) lines.push(`[in plan: ${saved.join(",")}]`);
-    if (r.checked_on) lines.push(`Facts checked on the official pages on ${r.checked_on}. Always confirm on the official page before applying.`);
+    if (r.checked_on) lines.push(`Official pages checked ${r.checked_on}. Always confirm on the official page before applying.`);
     const next = r.eligible.find((s) => !s.in_plan);
     if (canAdd && next) lines.push(`Say "add ${next.id} to my plan" to save one.`);
     return lines.join("\n");

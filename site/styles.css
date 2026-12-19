@@ -4,6 +4,7 @@ body.counselor { --brand: #3b4f8f; }
 body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
 .top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--card); }
 .brand { font-weight: 700; font-size: 1.25rem; color: var(--brand); text-decoration: none; }
+.partner { margin-left: auto; font-weight: 600; }
 .tag { color: var(--muted); font-size: .9rem; }
 main { max-width: 1180px; margin: 0 auto; padding: 20px; }
 .hero h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.15; margin: 8px 0; }
@@ -94,3 +95,9 @@ button.small { padding: 4px 10px; font-size: .85rem; justify-self: start; }
 .selftest-results .fail strong { color: var(--err); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .byok[hidden] { display: none; }
+.private { border-top: 4px solid var(--brand); }
+.private fieldset { display: flex; flex-wrap: wrap; gap: 6px 14px; border: 0; padding: 8px 0; margin: 10px 0 0; min-width: 0; }
+.private label { margin: 0; cursor: pointer; }
+.private summary { cursor: pointer; margin: 8px 0; }
+.private .matches { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.private .match { align-content: start; overflow-wrap: anywhere; }

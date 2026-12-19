@@ -60,6 +60,7 @@
     "module": "./site-actions.js",
     "bridge": "./bridge.html",
     "agentTools": [
+      "get_public_rules",
       "check_eligibility",
       "search_scholarships",
       "get_profile_status",
@@ -69,6 +70,7 @@
       "export_calendar"
     ],
     "shared_reads": [
+      "get_public_rules",
       "check_eligibility",
       "search_scholarships"
     ],
@@ -76,6 +78,11 @@
       "http://localhost:8091"
     ],
     "schemas": {
+      "get_public_rules": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
       "check_eligibility": {
         "type": "object",
         "properties": {
@@ -102,6 +109,7 @@
     },
     "effects": {
       "read": [
+      "get_public_rules",
         "check_eligibility",
         "search_scholarships",
         "get_profile_status",

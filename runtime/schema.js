@@ -1,3 +1,10 @@
+// Validate the object schema before advertising a partner capability.
+export function validParameters(schema) {
+  return schema?.type === "object" &&
+    (schema.required === undefined || (Array.isArray(schema.required) && schema.required.every(k => typeof k === "string"))) &&
+    (schema.properties === undefined || (schema.properties !== null && typeof schema.properties === "object" && !Array.isArray(schema.properties)));
+}
+
 // Tiny JSON Schema checker: enough for tool arguments (type, required, enum,
 // properties, items, minimum, maximum, maxLength, additionalProperties:false).
 // Returns a list of plain-English errors; an empty list means the value is OK.
@@ -28,10 +35,10 @@ export function checkSchema(schema, value, path = "args") {
   if (t === "object") {
     const props = schema.properties || {};
     for (const key of schema.required || []) {
-      if (value[key] === undefined) errors.push(`${path}.${key} is required`);
+      if (!Object.hasOwn(value, key) || value[key] === undefined) errors.push(`${path}.${key} is required`);
     }
     for (const [key, v] of Object.entries(value)) {
-      if (props[key]) errors.push(...checkSchema(props[key], v, `${path}.${key}`));
+      if (Object.hasOwn(props, key)) errors.push(...checkSchema(props[key], v, `${path}.${key}`));
       else if (schema.additionalProperties === false) errors.push(`${path}.${key} is not allowed`);
     }
   }

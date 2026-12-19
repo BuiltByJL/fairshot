@@ -1,6 +1,6 @@
 // FairShot's registered site actions: name, purpose, JSON Schema, effect, handler.
 // The runtime validates arguments and asks the visitor before any write.
-import { checkAll, toICS, byDeadline, amountText } from "./js/eligibility.js";
+import { checkAll, toICS, byDeadline, amountText, sourceDates } from "./js/eligibility.js";
 
 // Preserve the public helper for calendar dates without a posted time.
 export { localToday } from "./js/eligibility.js";
@@ -9,6 +9,12 @@ export function createSiteActions({ data, store, download = () => {}, today = ()
   const list = data.scholarships;
   const byId = new Map(list.map((s) => [s.id, s]));
   return {
+    get_public_rules: {
+      description: "Read the public scholarship catalog for local matching. Takes no student data.",
+      effect: "read",
+      parameters: { type: "object", properties: {}, additionalProperties: false },
+      handler: async () => ({ version: 1, scholarships: list }),
+    },
     check_eligibility: {
       description: "Check which open scholarships the student qualifies for, using their private profile on this page. Returns eligible (with official link), maybe (with missing profile fields), ruled-out and closed counts. Optional keywords narrow the topic (stem, engineering, computer, nursing, business, art, community, service, leadership, first-generation, need-based, any-major).",
       effect: "read",
@@ -16,7 +22,7 @@ export function createSiteActions({ data, store, download = () => {}, today = ()
       handler: async (args, { sly }) => {
         const r = checkAll(list, sly || {}, args.keywords || "", today());
         if (r.maybe.length) r.note = "Some need profile details that were not shared, so they are not confirmed.";
-        r.checked_on = data.checked_on || null;
+        r.checked_on = sourceDates(data);
         for (const c of r.eligible) if (store.plan.some((p) => p.id === c.id)) c.in_plan = true;
         // On FairShot's own page the agent also lays the results out as cards
         // (the agent acting on the website). A partner's hidden bridge has no page.

@@ -7,7 +7,7 @@ An open agentic website (Open Agentic Web MVP spec, profile 0.3) that helps low-
 node tools/serve.mjs     # FairShot http://localhost:8090 , Counselor Desk http://localhost:8091
 npm test                 # Node's built-in test runner, scripted fake model, no network
 ```
-Demo mode works with no AI key. To use a real model, open "AI model settings", pick a provider and paste a key with a low spending limit. The key stays in this browser and goes only to that provider.
+Demo mode works with no AI key. On a blank profile, choose **See matches for a sample student**. Open **Try Counselor Desk with zero fields shared**, choose **Check privately** and allow once. FairShot sends public rules. Toggle lunch status or reduce the sample details to the smallest set that keeps the same possible matches. Manual checks and missing details can change. The scripted private check uses no AI provider. For the separate chat demo, choose **Find scholarships for this student**, and inspect the five fields before allowing the request. The trace below the chat shows what happened. To use a real model, open "AI model settings", pick a provider and paste a key with a low spending limit. The key stays in this browser and goes only to that provider.
 
 ## Publish as static files
 ```
@@ -21,14 +21,14 @@ node tools/build.mjs && node tools/static-serve.mjs dist/fairshot 8190 & node to
 ```
 
 ## Conformance
-The official check from the spec repo (`conformance/check_site.mjs`) passes on both sites, from the dev server and from the static copy. Saved runs: `evidence/official-check-*.txt`.
+The saved passes in `evidence/official-check-v2-*.txt` are for an earlier build. This revision passed the official check on both local sites on December 19, 2026, with the optional real model request skipped. Run the official check on both sites before submitting.
 ```
 git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web reference/agentic-web
-node reference/agentic-web/conformance/check_site.mjs http://localhost:8090/ --local-site
+npm run check:official
 ```
 
 ## Layout
-- `site/` FairShot: `agent-manifest.json`, `fairshot.network.json` (2 agents, 7 site actions), `links.json`, page, site actions, eligibility rules (`js/eligibility.js`), on-page safety self-test (`js/self-test.js`), bridge for partner reads, data (`data/scholarships.json` and `data/SOURCES-LOG.md`).
+- `site/` FairShot: `agent-manifest.json`, `fairshot.network.json` (2 agents, 8 site actions), `links.json`, page, site actions, eligibility rules (`js/eligibility.js`), on-page safety self-test (`js/self-test.js`), bridge for partner reads, data (`data/scholarships.json` and `data/SOURCES-LOG.md`).
 - `peer/` Counselor Desk: a second site that calls FairShot through its `/fairshot` link, sharing only allowed private fields.
 - `runtime/` our browser runtime: `validate.js`, `engine.js` (agent loop, site actions, partners, consent, limits), `llm.js` (BYOK, streaming), `mcp.js` (MCP client), `demo-model.js`, `ui.js`, `bridge.js`, `schema.js`.
 - `tools/` dev server, static build, static server, file checker.

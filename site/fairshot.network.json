@@ -39,6 +39,7 @@
       "instructions": "You are the scholarship desk on the {site_name} website. Students are often low-income or first-generation and short on time. Be warm, brief and concrete. To find or check scholarships, call eligibility_checker. To save one, call website_add_to_plan with its code (like FS-01); to drop one, call website_remove_from_plan; the browser asks the student to confirm either change. For reminders, call website_export_calendar. Lead with the soonest deadline. {grounding_rules}",
       "tools": [
         "eligibility_checker",
+        "website_get_public_rules",
         "website_add_to_plan",
         "website_remove_from_plan",
         "website_get_plan",
@@ -68,6 +69,10 @@
         "website_check_eligibility",
         "website_search_scholarships"
       ]
+    },
+    {
+      "name": "website_get_public_rules",
+      "toolbox": "website_get_public_rules"
     },
     {
       "name": "website_check_eligibility",
